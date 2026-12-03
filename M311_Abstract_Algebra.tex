@@ -315,7 +315,7 @@
 		First and foremost, I would like to express my sincere gratitude to \textbf{Prof. Mohamed Ramadan}. These notes are based on his lectures, and I am deeply thankful for the foundational material he provided and his dedicated work with us.
 		
 		\vspace{1.5em}
-		Special thanks to my friends \textbf{Mohamed Alaa El-Din} and \textbf{Mina Basilious} for reviewing the proofs and refining the text and their contributaions.
+		Special thanks to my friends \textbf{Mohamed Alaa El-Din} and \textbf{Mina Basilious} for reviewing the proofs and refining the text and their contributions.
 	}
 	
 	
@@ -2803,6 +2803,11 @@ The two alternatives are genuinely different: $\Z_4$ has an element of order $4$
 		\noindent ($\Rightarrow$) Suppose every element of $G$ has $p$-power order. If a prime $q \neq p$ divided $|G|$, then by Cauchy's Theorem $G$ would contain an element of order $q$, which is not a power of $p$, a contradiction. Hence $p$ is the only prime that can divide $|G|$, i.e.\ $|G| = p^n$ for some $n \geq 0$.
 	\end{proof}
 	
+% Muhammed Alaa El-Din: I made the definition of a simple group come back here: the corollary below uses it, but in this version the definition only appeared in Lecture 14.
+	\begin{definition}{Simple Group}
+		A group $G$ is called \textbf{simple} if $G \neq \{e\}$ and $G$ has no proper non-trivial normal subgroups; i.e.\ its only normal subgroups are $\{e\}$ and $G$.
+	\end{definition}
+	
 	\begin{corollary}
 		\label{cor:abeliansimple}
 		Let $G$ be a non-trivial finite abelian simple group. Then $G$ is cyclic of prime order.
@@ -3688,6 +3693,7 @@ The two alternatives are genuinely different: $\Z_4$ has an element of order $4$
 	\]
 \end{theorem}
 
+% Muhammed Alaa El-Din: I made the use of Proposition "order of a Sylow subgroup" explicit: P^g in Syl_p(K) needs that Sylow subgroups of K are exactly the subgroups of K of order |P|.
 \begin{proof}
 	Since $K \trianglelefteq G$ and $N_G(P) \leq G$, we have $N_G(P)K \leq G$.
 	
@@ -3696,7 +3702,7 @@ The two alternatives are genuinely different: $\Z_4$ has an element of order $4$
 	\[
 	P^{g} \leq K^{g} = K, \qquad |P^{g}| = |P|,
 	\]
-	so $P^{g} \in \Syl_p(K)$. Then $P,\, P^{g} \in \Syl_p(K)$. By Sylow's Second Theorem (Theorem~\ref{thm:secondsylow}) applied to the group $K$, there exists $k \in K$ such that
+	so $P^{g} \in \Syl_p(K)$ (by Proposition~\ref{prop:sylow-order}, the Sylow $p$-subgroups of $K$ are exactly its subgroups of order $|P|$). Then $P,\, P^{g} \in \Syl_p(K)$. By Sylow's Second Theorem (Theorem~\ref{thm:secondsylow}) applied to the group $K$, there exists $k \in K$ such that
 	\[
 	P^{g} = P^{k}.
 	\]
@@ -3757,27 +3763,30 @@ The two alternatives are genuinely different: $\Z_4$ has an element of order $4$
 % ------------------------------------------
 \subsection{Simple Groups}
 
-\begin{definition}{Simple Group}
-	A group $G$ is called \textbf{simple} if  $G \neq \{e\}$ and it has no proper non-trivial normal subgroups; i.e.\ the only normal subgroups of $G$ are $\{e\}$ and $G$.
-\end{definition}
+% Muhammed Alaa El-Din: I made this a recall: the definition is now given in Lecture 9, where it is first used.
+\begin{recall}[Simple Group, Lecture 9]
+	A group $G$ is \textbf{simple} if $G \neq \{e\}$ and its only normal subgroups are $\{e\}$ and $G$.
+\end{recall}
 
 \begin{example}
 	\begin{itemize}
-		\item Every group of prime order is simple.
-		\item $A_n$ is simple for $n \geq 5$ is simple.
+		\item Every group of prime order is simple (Lecture~9).
+		% Muhammed Alaa El-Din: I made the duplicated "is simple" disappear, and noted which part is proved in these notes.
+		\item $A_n$ is simple for $n \geq 5$. (The case $n = 5$ is proved in Lecture~15, Theorem~\ref{thm:A5simple}; the general case is quoted.)
 	\end{itemize}
 \end{example}
 
+% Muhammed Alaa El-Din: I made the word "finite" explicit (Sylow theory is for finite groups) and turned the vague references into precise ones.
 \begin{proposition}
 	\label{prop:nonabeliansimple}
-	Let $G$ be a non-abelian simple group and let $p$ be a prime dividing $|G|$. Then the number of Sylow $p$-subgroups of $G$ is greater than one.
+	Let $G$ be a finite non-abelian simple group and let $p$ be a prime dividing $|G|$. Then the number of Sylow $p$-subgroups of $G$ is greater than one.
 \end{proposition}
 
 \begin{proof}
-	If $|G| = p^n$ with $n \geq 1$, then $Z(G) \neq \{e\}$ by the theorem on the center of a $p$-group (Lecture~7). Since $G$ is non-abelian, $Z(G) \neq G$, so $Z(G)$ is a proper non-trivial normal subgroup of $G$, which contradicts the simplicity of $G$. Thus the order of $G$ is divisible by at least two distinct primes.
+	If $|G| = p^n$ with $n \geq 1$, then $Z(G) \neq \{e\}$ by the theorem on the center of a $p$-group (Theorem~\ref{thm:nontrivialcenter}). Since $G$ is non-abelian, $Z(G) \neq G$, so $Z(G)$ is a proper non-trivial normal subgroup of $G$, which contradicts the simplicity of $G$. Thus the order of $G$ is divisible by at least two distinct primes.
 	
 	\vspace{0.5em}
-	\noindent Let $p$ be a prime dividing $|G|$. Then $G$ has a Sylow $p$-subgroup $P$, and $P$ is proper and non-trivial (since $|G|$ is divisible by another prime, and $p \mid |G|$). If $P$ were the only Sylow $p$-subgroup of $G$, then $P \trianglelefteq G$ (a unique Sylow subgroup is normal, Lecture~12), a contradiction with the simplicity of $G$. Thus $G$ has more than one Sylow $p$-subgroup.
+	\noindent Let $p$ be a prime dividing $|G|$. Then $G$ has a Sylow $p$-subgroup $P$, and $P$ is proper and non-trivial (since $|G|$ is divisible by another prime, and $p \mid |G|$). If $P$ were the only Sylow $p$-subgroup of $G$, then $P \trianglelefteq G$ (a unique Sylow subgroup is normal, Corollary~\ref{cor:normaliffunique}), a contradiction with the simplicity of $G$. Thus $G$ has more than one Sylow $p$-subgroup.
 \end{proof}
 
 % ------------------------------------------
@@ -3805,8 +3814,9 @@ The two alternatives are genuinely different: $\Z_4$ has an element of order $4$
 	Let $p$ and $q$ be distinct primes. If $|G| = pq$, where $p \nmid q - 1$ and $q \nmid p - 1$, then $G$ has a normal Sylow $p$-subgroup and a normal Sylow $q$-subgroup.
 \end{corollary}
 
+% Muhammed Alaa El-Din: I made the one-line proof say how the previous theorem is used (once for p and once, with the roles exchanged, for q).
 \begin{proof}
-	Immediate consequence of the previous theorem.
+	Apply Theorem~\ref{thm:pqnormal} once as stated (using $p \nmid q-1$) and once with the roles of $p$ and $q$ exchanged (using $q \nmid p-1$).
 \end{proof}
 
 \begin{theorem}
@@ -3843,10 +3853,25 @@ The two alternatives are genuinely different: $\Z_4$ has an element of order $4$
 	Since $p < q$ we have $1 \leq p - 1 < q$, so $q \nmid p - 1$ automatically. Now apply Theorem~\ref{thm:pqcyclic}.
 \end{proof}
 
-\begin{corollary}
+% Muhammed Alaa El-Din: I made this a theorem with a proof: it was stated without proof and does not follow from the previous results (it needs a counting argument). It is used in Lecture 15 for the simplicity of A_5.
+\begin{theorem}
 	\label{cor:p2qnotsimple}
 	If $|G| = p^2 q$, where $p$ and $q$ are distinct primes, then $G$ is not simple.
-\end{corollary}
+\end{theorem}
+
+\begin{proof}
+	It suffices to show that $n_p = 1$ or $n_q = 1$: a unique Sylow subgroup is normal (Corollary~\ref{cor:normaliffunique}), and it is proper and non-trivial since its order is $p^2$ or $q$.
+
+	\vspace{0.5em}
+	\noindent Suppose $n_p \neq 1$ and $n_q \neq 1$. By Sylow's Third Theorem (Theorem~\ref{thm:thirdsylow}), $n_p \mid q$ and $n_p \equiv 1 \pmod p$, so $n_p = q$ and $p \mid q - 1$; in particular $p < q$. Also $n_q \mid p^2$ and $n_q \equiv 1 \pmod q$, so $n_q \in \{p, p^2\}$. If $n_q = p$, then $q \mid p - 1$, impossible since $0 < p - 1 < q$. Hence $n_q = p^2$.
+
+	\vspace{0.5em}
+	\noindent Two distinct Sylow $q$-subgroups have prime order $q$, so they intersect trivially. Each contains $q - 1$ elements of order $q$, so $G$ has exactly $p^2(q-1)$ elements of order $q$. The remaining
+	\[
+	p^2 q - p^2(q - 1) = p^2
+	\]
+	elements must contain every Sylow $p$-subgroup (whose elements have order a power of $p$, never $q$). A Sylow $p$-subgroup has exactly $p^2$ elements, so there is room for only one, i.e.\ $n_p = 1$, a contradiction.
+\end{proof}
 
 % ==========================================================
 %                       LECTURE 15
@@ -3881,12 +3906,13 @@ The two alternatives are genuinely different: $\Z_4$ has an element of order $4$
 	\]
 \end{definition}
 
+% Muhammed Alaa El-Din: I made a one-line reason for each item (they were stated without proof).
 \begin{remark}
 	Note that:
 	\begin{enumerate}
-		\item $[H, K] = [K, H]$.
-		\item If $H \trianglelefteq G$ and $K \trianglelefteq G$, then $[H, K] \leq H \cap K$.
-		\item In particular, if $G = H \times K$ is a direct product, then $[H, K] = \{e\}$.
+		\item $[H, K] = [K, H]$, since $[h,k]^{-1} = [k,h]$, so the generators of one subgroup are the inverses of the generators of the other.
+		\item If $H \trianglelefteq G$ and $K \trianglelefteq G$, then $[H, K] \leq H \cap K$: indeed $[h,k] = h\,(k h^{-1} k^{-1}) \in H$ and $[h,k] = (h k h^{-1})\,k^{-1} \in K$.
+		\item In particular, if $G = H \times K$ is an (internal) direct product, then $[H, K] \le H \cap K = \{e\}$.
 	\end{enumerate}
 \end{remark}
 
@@ -3895,16 +3921,29 @@ The two alternatives are genuinely different: $\Z_4$ has an element of order $4$
 	\[
 	G' := [G, G] = \langle [g_1, g_2] \mid g_1, g_2 \in G \rangle .
 	\]
-	The subgroup $G' = [G, G]$ is called the \textbf{derived group}, or the \textbf{commutator subgroup}, of $G$.
+	The subgroup $G' = [G, G]$ is called the \textbf{derived group}, or the \textbf{commutator subgroup}, of $G$. (It was already introduced in Lecture~9.)
 \end{definition}
 
-\begin{exercise}[Commutator Subgroup Properties]
-	Let $G$ be a group. Show that:
+% Muhammed Alaa El-Din: I made this exercise a proposition with a proof: the proof of the next theorem cites it as Proposition prop:derivednormal, a label that did not exist. Part (1) is in fact an equivalence.
+\begin{proposition}[Commutator Subgroup Properties]
+	\label{prop:derivednormal}
+	Let $G$ be a group. Then:
 	\begin{enumerate}
-		\item If $G' = [G, G] = \{e\}$, then $G$ is abelian.
+		\item $G' = \{e\}$ if and only if $G$ is abelian.
 		\item $G' \trianglelefteq G$.
 	\end{enumerate}
-\end{exercise}
+\end{proposition}
+
+\begin{proof}
+	\textbf{(1)} $G' = \{e\}$ if and only if every generator $[g_1,g_2]$ equals $e$, i.e.\ $g_1g_2 = g_2g_1$ for all $g_1, g_2 \in G$.
+
+	\vspace{0.5em}
+	\noindent \textbf{(2)} For $x \in G$, conjugation by $x$ maps commutators to commutators:
+	\[
+	x[a,b]x^{-1} = (xax^{-1})(xbx^{-1})(xax^{-1})^{-1}(xbx^{-1})^{-1} = [xax^{-1},\, xbx^{-1}].
+	\]
+	Every element of $G'$ is a product $c_1 c_2 \cdots c_r$ of commutators and their inverses, and $x(c_1\cdots c_r)x^{-1} = (xc_1x^{-1})\cdots(xc_rx^{-1})$ is again such a product. Hence $xG'x^{-1} \subseteq G'$ for all $x \in G$, i.e.\ $G' \trianglelefteq G$.
+\end{proof}
 
 
 % ------------------------------------------
@@ -3936,13 +3975,52 @@ The two alternatives are genuinely different: $\Z_4$ has an element of order $4$
 	Let $n$ be a positive integer such that $n \leq 100$ and $n \neq 60$. Then there is no non-abelian simple group of order $n$.
 \end{lemma}
 
+% Muhammed Alaa El-Din: I made a remark that this Lemma is quoted (its proof is a long case-by-case Sylow analysis, partly in the exercises), and a new Lemma that proves exactly the cases needed for A_5, so the proof of Theorem A5simple does not rest on an unproved statement.
+\begin{remark}
+	The proof of this Lemma is a case-by-case analysis using Sylow's theorems and counting (several cases appear in the exercises at the end of this lecture); we quote it. For the simplicity of $A_5$ only the divisors of $60$ are needed, and we prove those cases now.
+\end{remark}
+
+\begin{lemma}
+	\label{lem:divisors60}
+	Let $G$ be a simple group whose order $d$ divides $60$ and satisfies $d < 60$. Then $G$ is abelian (so $d$ is prime).
+\end{lemma}
+
+\begin{proof}
+	The divisors $d > 1$ of $60$ with $d < 60$ are $2,3,4,5,6,10,12,15,20,30$.
+	\begin{itemize}
+		\item $d = 2,3,5$: prime order, so $G$ is cyclic, hence abelian.
+		\item $d = 4 = 2^2$: every group of order $p^2$ is abelian (Lecture~7).
+		\item $d = 6, 10$ ($= 2p$): by Proposition~\ref{prop:order2p}, $G$ is cyclic or $G \cong D_p$; the dihedral group has the normal subgroup $\langle a \rangle$ of index $2$, which is proper and non-trivial, so $D_p$ is not simple. Hence $G$ is cyclic.
+		\item $d = 12 = 2^2\cdot 3$, $d = 20 = 2^2 \cdot 5$: not simple by Theorem~\ref{cor:p2qnotsimple}; so these cases do not occur.
+		\item $d = 15 = 3 \cdot 5$: $3 \nmid 5 - 1$, so $G$ is cyclic by Corollary~\ref{cor:pqcyclicsmaller}.
+		\item $d = 30$: $n_5 \mid 6$, $n_5 \equiv 1 \pmod 5$ gives $n_5 \in \{1, 6\}$; $n_3 \mid 10$, $n_3 \equiv 1 \pmod 3$ gives $n_3 \in \{1, 10\}$. If $n_5 = 6$ and $n_3 = 10$, then (distinct subgroups of prime order intersect trivially) $G$ has $6 \cdot 4 = 24$ elements of order $5$ and $10 \cdot 2 = 20$ elements of order $3$, and $24 + 20 > 30$, impossible. So $n_5 = 1$ or $n_3 = 1$, giving a proper non-trivial normal subgroup; this case does not occur.
+	\end{itemize}
+\end{proof}
+
 \begin{theorem}
 	\label{thm:A5simple}
 	$A_5$ is simple.
 \end{theorem}
 
+% Muhammed Alaa El-Din: I made this proof complete: the original stopped after showing that G/K is simple and never reached a contradiction. The completion uses the commutator material of this lecture (the lecturer's evident plan): G/K is abelian by Lemma divisors60, so G' <= K, but every 3-cycle is a commutator in A_5, so G' = A_5.
 \begin{proof}
-	Let $G = A_5$ and suppose that $G$ is not simple. Then $G$ has a proper non-trivial normal subgroup, so we can choose a proper normal subgroup $K$ of $G$ of largest order. Clearly $K \neq \{e\}$. Then, from our choice of $K$, the quotient $G/K$ is simple: if not, $G/K$ would have a proper non-trivial normal subgroup $H/K$, with $K < H < G$ and $H \trianglelefteq G$, contradicting the choice of $K$.
+	Let $G = A_5$ and suppose that $G$ is not simple. Then $G$ has a proper non-trivial normal subgroup, so we can choose a proper normal subgroup $K$ of $G$ of largest order. Clearly $K \neq \{e\}$. Then, from our choice of $K$, the quotient $G/K$ is simple: if not, $G/K$ would have a proper non-trivial normal subgroup $H/K$, with $K < H < G$ and $H \trianglelefteq G$, contradicting the choice of $K$ (here $H/K \trianglelefteq G/K$ gives $H \trianglelefteq G$ by the Correspondence Theorem).
+
+	\vspace{0.5em}
+	\noindent \textbf{$G/K$ is abelian.} $G/K$ is simple of order $|G/K| = 60/|K|$, which divides $60$ and is less than $60$ (as $K \neq \{e\}$). By Lemma~\ref{lem:divisors60}, $G/K$ is abelian. By Theorem~\ref{thm:derivedsmallest},
+	\[
+	G' \leq K < G .
+	\]
+
+	\vspace{0.5em}
+	\noindent \textbf{$G' = G$.} Every $3$-cycle is a commutator in $A_5$: for distinct $a,b,c,d,e \in \{1,\dots,5\}$ put $x = (ab)(de)$ and $y = (ac)(de)$, both even. Then $x = x^{-1}$, $y = y^{-1}$, and $xy = (ab)(ac) = (acb)$, so
+	\[
+	[x, y] = xyx^{-1}y^{-1} = (xy)^2 = (acb)^2 = (abc) .
+	\]
+	Moreover the $3$-cycles generate $A_5$: an even permutation is a product of pairs of transpositions, and each pair is a product of $3$-cycles, since $(ab)(ac) = (acb)$ and, for distinct $a,b,c,d$, $(ab)(cd) = (ab)(bc)\cdot(bc)(cd)$, a product of two $3$-cycles. Hence $G' \supseteq \langle 3\text{-cycles} \rangle = A_5 = G$.
+
+	\vspace{0.5em}
+	\noindent This contradicts $G' \leq K < G$. Therefore $A_5$ is simple.
 \end{proof}
 
 \begin{exercise}[General Problems]
@@ -4000,9 +4078,10 @@ The two alternatives are genuinely different: $\Z_4$ has an element of order $4$
 		
 		\item Show that $G$ has an abelian normal subgroup of index $4$ if $|G| = 700$.
 		
-		\item If $|G| = p^n m$, where $n \geq 1$, $p$ is a prime, and $p > m$, show that $G$ is not simple.
+		% Muhammed Alaa El-Din: I made a missing hypothesis explicit: with m = 1 and n = 1, |G| = p and G IS simple, so the statement was false as written.
+		\item If $|G| = p^n m$, where $n \geq 1$, $p$ is a prime, $p > m$, and $|G| \neq p$, show that $G$ is not simple.
 		
-		\item If $|G| = p^2 q$, where $p$ and $q$ are primes, show that $G$ is not simple.
+		\item If $|G| = p^2 q$, where $p$ and $q$ are primes, show that $G$ is not simple. (For $p \neq q$ this is Theorem~\ref{cor:p2qnotsimple}; treat also $p = q$.)
 		
 		\item Show that the only group of order $255$ is $\Z_{255}$.
 		
