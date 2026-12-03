@@ -2803,10 +2803,6 @@ The two alternatives are genuinely different: $\Z_4$ has an element of order $4$
 		\noindent ($\Rightarrow$) Suppose every element of $G$ has $p$-power order. If a prime $q \neq p$ divided $|G|$, then by Cauchy's Theorem $G$ would contain an element of order $q$, which is not a power of $p$, a contradiction. Hence $p$ is the only prime that can divide $|G|$, i.e.\ $|G| = p^n$ for some $n \geq 0$.
 	\end{proof}
 	
-	\begin{definition}{Simple Group}
-		A group $G$ is called \textbf{simple} if $G \neq \{e\}$ and $G$ has no proper non-trivial normal subgroups; i.e.\ its only normal subgroups are $\{e\}$ and $G$.
-	\end{definition}
-	
 	\begin{corollary}
 		\label{cor:abeliansimple}
 		Let $G$ be a non-trivial finite abelian simple group. Then $G$ is cyclic of prime order.
@@ -3673,5 +3669,352 @@ The two alternatives are genuinely different: $\Z_4$ has an element of order $4$
 	\begin{exercise}
 		Find all Sylow subgroups of $S_4$, for each prime $p$ dividing $|G|$.
 	\end{exercise}
+
+	% ==========================================================
+%                       LECTURE 14
+% ==========================================================
+
+\lecturetitle{14}{Frattini's Lemma \& Simple Groups}
+\rhead{Lecture 14}
+% \textit{Date: Nov 23, 2026}
+
+% ==========================================================
+\subsection{Frattini's Lemma}
+
+\begin{theorem}[Frattini's Lemma]
+	\label{thm:frattini}
+	Let $K \trianglelefteq G$ and $P \in \Syl_p(K)$. Then
+	\[
+	G = N_G(P)\,K .
+	\]
+\end{theorem}
+
+\begin{proof}
+	Since $K \trianglelefteq G$ and $N_G(P) \leq G$, we have $N_G(P)K \leq G$.
+	
+	\vspace{0.5em}
+	\noindent Let $g \in G$. Since $P \leq K$ and $K \trianglelefteq G$,
+	\[
+	P^{g} \leq K^{g} = K, \qquad |P^{g}| = |P|,
+	\]
+	so $P^{g} \in \Syl_p(K)$. Then $P,\, P^{g} \in \Syl_p(K)$. By Sylow's Second Theorem (Theorem~\ref{thm:secondsylow}) applied to the group $K$, there exists $k \in K$ such that
+	\[
+	P^{g} = P^{k}.
+	\]
+	Hence
+	\begin{align*}
+		&P^{gk^{-1}} = P  &&\text{for some } k \in K\\
+		&\implies\ gk^{-1} \in N_G(P)  &&\text{for some } k \in K\\
+		&\implies\ g \in N_G(P)\,k  &&\text{for some } k \in K\\
+		&\implies\ g \in N_G(P)\,K.
+	\end{align*}
+	Since $g \in G$ was arbitrary, $N_G(P)K = G$.
+\end{proof}
+
+\begin{exercise}
+	\begin{enumerate}
+		\item If $P \in \Syl_p(G)$ and $P \trianglelefteq K \trianglelefteq G$ (that is, $P$ is a subnormal subgroup of $G$), show that $P \trianglelefteq G$.
+		\item Let $P \in \Syl_p(G)$ and $K \trianglelefteq G$. Show that
+		\[
+		G = N_G(P \cap K)\,K .
+		\]
+	\end{enumerate}
+\end{exercise}
+
+% ------------------------------------------
+\subsection{Self-Normalizing Subgroups}
+
+\begin{definition}{Self-Normalizing Subgroup}
+	Let $H \leq G$. We say that $H$ is \textbf{self-normalizing} if
+	\[
+	H = N_G(H).
+	\]
+\end{definition}
+
+\begin{proposition}
+	\label{prop:selfnormalizing}
+	Let $P \in \Syl_p(G)$ and $H \leq G$ such that $N_G(P) \leq H$. Then
+	\[
+	N_G(H) = H.
+	\]
+\end{proposition}
+
+\begin{proof}
+	We have
+	\[
+	P \leq N_G(P) \leq H \trianglelefteq N_G(H) \leq G .
+	\]
+	Here $H \trianglelefteq N_G(H)$ by the properties of the normalizer (Proposition~\ref{prop:normalizer}), and $P \in \Syl_p(H)$ because $P \in \Syl_p(G)$ and $P \leq H \leq G$ (Exercise~\ref{ex:sylinsub}). Now apply Frattini's Lemma (Theorem~\ref{thm:frattini}) to the group $N_G(H)$ with the normal subgroup $H$ and $P \in \Syl_p(H)$:
+	\[
+	N_G(H) = N_{N_G(H)}(P)\, H .
+	\]
+	But $N_{N_G(H)}(P) \leq N_G(P)$, and $N_G(P) \leq H$ by assumption. Therefore
+	\[
+	N_G(H) = N_{N_G(H)}(P)\, H \leq N_G(P)\, H = H .
+	\]
+	Since always $H \leq N_G(H)$, we conclude $N_G(H) = H$.
+\end{proof}
+
+% ------------------------------------------
+\subsection{Simple Groups}
+
+\begin{definition}{Simple Group}
+	A group $G$ is called \textbf{simple} if  $G \neq \{e\}$ and it has no proper non-trivial normal subgroups; i.e.\ the only normal subgroups of $G$ are $\{e\}$ and $G$.
+\end{definition}
+
+\begin{example}
+	\begin{itemize}
+		\item Every group of prime order is simple.
+		\item $A_n$ is simple for $n \geq 5$ is simple.
+	\end{itemize}
+\end{example}
+
+\begin{proposition}
+	\label{prop:nonabeliansimple}
+	Let $G$ be a non-abelian simple group and let $p$ be a prime dividing $|G|$. Then the number of Sylow $p$-subgroups of $G$ is greater than one.
+\end{proposition}
+
+\begin{proof}
+	If $|G| = p^n$ with $n \geq 1$, then $Z(G) \neq \{e\}$ by the theorem on the center of a $p$-group (Lecture~7). Since $G$ is non-abelian, $Z(G) \neq G$, so $Z(G)$ is a proper non-trivial normal subgroup of $G$, which contradicts the simplicity of $G$. Thus the order of $G$ is divisible by at least two distinct primes.
+	
+	\vspace{0.5em}
+	\noindent Let $p$ be a prime dividing $|G|$. Then $G$ has a Sylow $p$-subgroup $P$, and $P$ is proper and non-trivial (since $|G|$ is divisible by another prime, and $p \mid |G|$). If $P$ were the only Sylow $p$-subgroup of $G$, then $P \trianglelefteq G$ (a unique Sylow subgroup is normal, Lecture~12), a contradiction with the simplicity of $G$. Thus $G$ has more than one Sylow $p$-subgroup.
+\end{proof}
+
+% ------------------------------------------
+\subsection{Groups of Order $pq$}
+
+\begin{theorem}
+	\label{thm:pqnormal}
+	Let $p$ and $q$ be distinct primes. If $|G| = pq$ and $p \nmid q - 1$ (i.e.\ $q \not\equiv 1 \pmod p$), then $G$ has a normal Sylow $p$-subgroup.
+\end{theorem}
+
+\begin{proof}
+	Since $|G| = pq$, $G$ has a Sylow $p$-subgroup, say $P$, with $|P| = p$. By Sylow's Third Theorem (Theorem~\ref{thm:thirdsylow}),
+	\[
+	n_p = 1 + pk, \quad k \geq 0, \qquad \text{and} \qquad 1 + pk \mid |G| = pq .
+	\]
+	Since $\gcd(1 + pk, p) = 1$, we get $1 + pk \mid q$, so $1 + pk \in \{1, q\}$. If $1 + pk = q$, then $p \mid q - 1$, which is refused by the assumption. Hence $k = 0$, i.e.
+	\[
+	n_p = 1 .
+	\]
+	So $G$ has only one Sylow $p$-subgroup $P$, and therefore $P \trianglelefteq G$.
+\end{proof}
+
+\begin{corollary}
+	\label{cor:pqbothnormal}
+	Let $p$ and $q$ be distinct primes. If $|G| = pq$, where $p \nmid q - 1$ and $q \nmid p - 1$, then $G$ has a normal Sylow $p$-subgroup and a normal Sylow $q$-subgroup.
+\end{corollary}
+
+\begin{proof}
+	Immediate consequence of the previous theorem.
+\end{proof}
+
+\begin{theorem}
+	\label{thm:pqcyclic}
+	If $|G| = pq$, where $p$ and $q$ are distinct primes with $p \nmid q - 1$ and $q \nmid p - 1$, then $G$ is cyclic.
+\end{theorem}
+
+\begin{proof}
+	Since $|G| = pq$, $G$ has a Sylow $p$-subgroup $P$ with $|P| = p$ and a Sylow $q$-subgroup $Q$ with $|Q| = q$. Since $p \nmid q - 1$, we get $P \trianglelefteq G$ from the previous theorem; since $q \nmid p - 1$, we get $Q \trianglelefteq G$ from the previous theorem. Clearly, as $P, Q \trianglelefteq G$,
+	\[
+	PQ \leq G. \tag{1}
+	\]
+	Moreover, $P \cap Q = \{e\}$ (its order divides both $p$ and $q$), \hfill (2)
+	\[
+	|PQ| = \frac{|P||Q|}{|P \cap Q|} = |P||Q| = pq = |G|. \tag{3}
+	\]
+	From (1), (2) and (3), $G = PQ$ with $P, Q \trianglelefteq G$ and $P \cap Q = \{e\}$, so
+	\[
+	G = P \times Q .
+	\]
+	As $P$ is cyclic of order $p$, $P \cong \Z_p$; similarly $Q \cong \Z_q$. So
+	\[
+	G \cong \Z_p \times \Z_q \cong \Z_{pq}, \qquad \text{as } \gcd(p, q) = 1 .
+	\]
+	Hence $G$ is cyclic.
+\end{proof}
+
+\begin{corollary}
+	\label{cor:pqcyclicsmaller}
+	Let $|G| = pq$, where $p$ and $q$ are distinct primes and $p < q$. If $p \nmid q - 1$, then $G$ is cyclic.
+\end{corollary}
+
+\begin{proof}
+	Since $p < q$ we have $1 \leq p - 1 < q$, so $q \nmid p - 1$ automatically. Now apply Theorem~\ref{thm:pqcyclic}.
+\end{proof}
+
+\begin{corollary}
+	\label{cor:p2qnotsimple}
+	If $|G| = p^2 q$, where $p$ and $q$ are distinct primes, then $G$ is not simple.
+\end{corollary}
+
+% ==========================================================
+%                       LECTURE 15
+% ==========================================================
+
+\lecturetitle{15}{Commutators, the Derived Subgroup \& $A_5$}
+\rhead{Lecture 15}
+% \textit{Date: Nov 30, 2026}
+
+% ==========================================================
+\subsection{Commutators}
+
+\begin{definition}{Commutator of Two Elements}
+	Let $G$ be a group and $g_1, g_2 \in G$. We define the \textbf{commutator} of $g_1$ and $g_2$ as follows:
+	\[
+	[g_1, g_2] := g_1 g_2 g_1^{-1} g_2^{-1}.
+	\]
+\end{definition}
+
+\begin{remark}
+	Note that:
+	\begin{enumerate}
+		\item $[g_1, g_2] = e \iff g_1 g_2 = g_2 g_1$.
+		\item $[g_1, g_2]^{-1} = [g_2, g_1]$.
+	\end{enumerate}
+\end{remark}
+
+\begin{definition}{Commutator Subgroup of $H$ and $K$}
+	Let $H, K \leq G$. We define the \textbf{commutator subgroup} of $H$ and $K$ as follows:
+	\[
+	[H, K] = \langle [h, k] \mid h \in H,\ k \in K \rangle \leq G.
+	\]
+\end{definition}
+
+\begin{remark}
+	Note that:
+	\begin{enumerate}
+		\item $[H, K] = [K, H]$.
+		\item If $H \trianglelefteq G$ and $K \trianglelefteq G$, then $[H, K] \leq H \cap K$.
+		\item In particular, if $G = H \times K$ is a direct product, then $[H, K] = \{e\}$.
+	\end{enumerate}
+\end{remark}
+
+\begin{definition}{Derived Subgroup}
+	In particular,
+	\[
+	G' := [G, G] = \langle [g_1, g_2] \mid g_1, g_2 \in G \rangle .
+	\]
+	The subgroup $G' = [G, G]$ is called the \textbf{derived group}, or the \textbf{commutator subgroup}, of $G$.
+\end{definition}
+
+\begin{exercise}[Commutator Subgroup Properties]
+	Let $G$ be a group. Show that:
+	\begin{enumerate}
+		\item If $G' = [G, G] = \{e\}$, then $G$ is abelian.
+		\item $G' \trianglelefteq G$.
+	\end{enumerate}
+\end{exercise}
+
+
+% ------------------------------------------
+\subsection{The Derived Subgroup and Abelian Quotients}
+
+\begin{theorem}
+	\label{thm:derivedsmallest}
+	For any group $G$, the derived group $G'$ is the unique smallest normal subgroup $K$ of $G$ such that $G/K$ is abelian.
+\end{theorem}
+
+\begin{proof}
+	Let $K \trianglelefteq G$. Then
+	\begin{align*}
+		G/K \text{ is abelian} &\iff (xK)(yK) = (yK)(xK) \quad \text{for all } x, y \in G\\
+		&\iff xyK = yxK \quad \text{for all } x, y \in G\\
+		&\iff (yx)(xy)^{-1} \in K \quad \text{for all } x, y \in G \qquad (K \trianglelefteq G)\\
+		&\iff [y, x]\,K = K \quad \text{for all } x, y \in G\\
+		&\iff [y, x] \in K \quad \text{for all } x, y \in G\\
+		&\iff G' \leq K .
+	\end{align*}
+	Since $G' \trianglelefteq G$ (Proposition~\ref{prop:derivednormal}), taking $K = G'$ shows that $G/G'$ is abelian, and the equivalence above shows that $G' \leq K$ for every normal subgroup $K$ with $G/K$ abelian. Hence $G'$ is the unique smallest normal subgroup of $G$ such that $G/G'$ is abelian.
+\end{proof}
+
+% ------------------------------------------
+\subsection{Simplicity of $A_5$}
+
+\begin{lemma}
+	\label{lem:nonabeliansimple100}
+	Let $n$ be a positive integer such that $n \leq 100$ and $n \neq 60$. Then there is no non-abelian simple group of order $n$.
+\end{lemma}
+
+\begin{theorem}
+	\label{thm:A5simple}
+	$A_5$ is simple.
+\end{theorem}
+
+\begin{proof}
+	Let $G = A_5$ and suppose that $G$ is not simple. Then $G$ has a proper non-trivial normal subgroup, so we can choose a proper normal subgroup $K$ of $G$ of largest order. Clearly $K \neq \{e\}$. Then, from our choice of $K$, the quotient $G/K$ is simple: if not, $G/K$ would have a proper non-trivial normal subgroup $H/K$, with $K < H < G$ and $H \trianglelefteq G$, contradicting the choice of $K$.
+\end{proof}
+
+\begin{exercise}[General Problems]
+	\begin{enumerate}
+		\item Show that a normal $p$-subgroup of a finite group $G$ is contained in every Sylow $p$-subgroup of $G$.
+		
+		\item Prove that the center of a finite nontrivial $p$-group is nontrivial.
+		
+		\item Let $G$ be a finite group and $P$ a Sylow $p$-subgroup of $G$, and let $H$ be any $p$-subgroup of $G$. Show that $gHg^{-1} \subseteq P$ for some $g \in G$.
+		
+		\item If $|G| = p^3$ and $|Z(G)| \geq p^2$, prove that $G$ is abelian.
+		
+		\item Prove that $N_G(x^{-1}Hx) = x^{-1}N_G(H)x$, where $H$ is a subgroup of $G$.
+		
+		\item If $P$ is a Sylow $p$-subgroup of $G$, show that the number of distinct $x^{-1}Px$ cannot be a multiple of $p$.
+		
+		\item Show that a group of order $36$ has a normal subgroup of order $3$ or $9$.
+		
+		\item Let $P \in \Syl_p(G)$ and $P \trianglelefteq H \trianglelefteq G$. Show that $P \trianglelefteq G$.
+		
+		\item Let $P \in \Syl_p(G)$ and $H \trianglelefteq G$. Show that $G = N_G(P \cap H)\,H$.
+		
+		\item Prove that a group $G$ of order $595 = 5 \times 7 \times 17$ has a normal Sylow $17$-subgroup.
+		
+		\item Let $H \leq G$ with $[G : H] = p$, where $p$ is the smallest prime dividing $|G|$. Show that $H \trianglelefteq G$.
+		
+		\item If $H \trianglelefteq G$ and $H$ is cyclic, then every subgroup of $H$ is normal in $G$.
+		
+		\item Show by any way that every group of order $210$ is not simple.
+		
+		\noindent \textbf{Remark.} If $|G| = 2p$, where $p$ is a prime, then $G$ is not simple.
+		
+		\item Find all Sylow subgroups of a group of order $30$.
+		
+		\item Show that every group of order $15$ is cyclic.
+		
+		\item Show that a group $G$ is not simple if
+		\[
+		|G| = 40, \qquad |G| = 80, \qquad |G| = 48, \qquad |G| = 108.
+		\]
+		
+		\item Show that every group of order $520$ is not simple.
+		
+		\item Show that $G$ has a cyclic normal subgroup of index $2$ if
+		\[
+		|G| = 70, \qquad |G| = 154, \qquad |G| = 30.
+		\]
+		
+		\item Show that $G$ has a cyclic normal subgroup of index $5$ if
+		\[
+		|G| = 385, \qquad |G| = 455.
+		\]
+		
+		\item Show that $G$ has a cyclic normal subgroup of index $3$ if $|G| = 105$.
+		
+		\item Show that $G$ has an abelian normal subgroup of index $4$ if $|G| = 700$.
+		
+		\item If $|G| = p^n m$, where $n \geq 1$, $p$ is a prime, and $p > m$, show that $G$ is not simple.
+		
+		\item If $|G| = p^2 q$, where $p$ and $q$ are primes, show that $G$ is not simple.
+		
+		\item Show that the only group of order $255$ is $\Z_{255}$.
+		
+		\item Prove that
+		\begin{enumerate}[label=(\alph*)]
+			\item a group of order $105$ contains a subgroup of order $35$;
+			\item a group of order $375$ contains a subgroup of order $15$.
+		\end{enumerate}
+		
+		\item Show that if $|G| = 168$ and $G$ has a normal subgroup of order $4$, then $G$ has a normal subgroup of order $28$.
+	\end{enumerate}
+\end{exercise}
 	
 \end{document}
