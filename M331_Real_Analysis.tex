@@ -17,8 +17,11 @@
 \newcommand{\Q}{\mathbb{Q}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\K}{\mathbb{K}}
 \newcommand{\cl}[1]{\overline{#1}}
 \newcommand{\oi}[2]{\left]#1,#2\right[}
+\newcommand{\Pow}{\mathcal{P}}
 
 % --- COLOR PALETTE ---
 \definecolor{primaryColor}{RGB}{28, 54, 115}      % Dark Navy (Definitions / Primary)
@@ -312,7 +315,8 @@
 		First and foremost, I would like to express my sincere gratitude to \textbf{Prof. Moemen Abu-risha}. These notes are based on his lectures, and I am deeply thankful for the foundational material he provided and his dedicated work with us.
 		
 		\vspace{1.5em}
-		Special thanks to my friend \textbf{Mohamed Alaa El-Din}, who helped very much in refining the text and checked most of the proofs and material, and to \textbf{Mina Basilious} for his valuable help and contributions.
+		Special thanks to my friends \textbf{Mohamed Alaa El-Din} and \textbf{Mina Basilious} for reviewing the proofs and refining the text and their contributaions.
+	
 	}
 	
 	
@@ -2581,5 +2585,307 @@ According to the pigeonhole principle, no finite set is equipotent to a proper s
 	\]
 	a subset of $\Z\times\Z^+\approx\Z^+$. Hence $\Q$ is countable (by the exercise on subsets of countable sets); since $\Q$ is infinite, it is denumerable.
 \end{example}
+
+
+	% ==========================================================
+	%                       LECTURE 13
+	% ==========================================================
+	\lecturetitle{13}{Algebraic Numbers and Cantor's Theorem}
+	% \textit{Date: Nov 21, 2026}
+
+	\subsection{Algebraic Numbers}
+	
+	\begin{definition}{Algebraic Number}
+		A number is called \textbf{algebraic} if it is a root of a polynomial with integer coefficients.
+	\end{definition}
+	
+	\begin{example}
+		$\sqrt2$ is algebraic, since it is a solution of $x^2-2=0$.
+	\end{example}
+	
+	\begin{example}
+		Any rational number is algebraic. Indeed, if $x=\tfrac pq$ with $p\in\Z$, $q\in\Z^+$, then $x$ is a root of $qx-p=0$.
+	\end{example}
+	
+	\begin{example}
+		The number
+		\[
+		x=\sqrt[6]{2}+\sqrt5
+		\]
+		is algebraic. Indeed,
+		\begin{align*}
+			(x-\sqrt5)^2&=\sqrt[3]{2},\\
+			x^2-2\sqrt5\,x+5&=\sqrt[3]{2}.
+		\end{align*}
+		Isolating the remaining radical and cubing both sides gives
+		\[
+		2=\bigl(x^2+5-2\sqrt5\,x\bigr)^3.
+		\]
+		Expanding,
+		\begin{align*}
+			2={}&(x^2+5)^3-3(x^2+5)^2(2\sqrt5\,x)\\
+			&+3(x^2+5)(2\sqrt5\,x)^2-(2\sqrt5\,x)^3,
+		\end{align*}
+		that is,
+		\[
+		2=(x^2+5)^3+60x^2(x^2+5)-6\sqrt5\,x(x^2+5)^2-40\sqrt5\,x^3.
+		\]
+		Collecting the terms containing $\sqrt5$,
+		\[
+		\sqrt5\bigl(6x(x^2+5)^2+40x^3\bigr)
+		=(x^2+5)^3+60x^2(x^2+5)-2.
+		\]
+		Squaring both sides once more eliminates $\sqrt5$ and yields a polynomial
+		equation with rational coefficients,
+		\[
+		5\bigl(6x(x^2+5)^2+40x^3\bigr)^2
+		=\bigl((x^2+5)^3+60x^2(x^2+5)-2\bigr)^2.
+		\]
+		Hence $x=\sqrt[6]{2}+\sqrt5$ is a root of a polynomial with rational
+		coefficients, so $x$ is algebraic.
+	\end{example}
+	
+	\begin{theorem}
+		The set of all algebraic numbers is countable.
+	\end{theorem}
+
+	\begin{proof}
+		The set of polynomials of degree $2$ with integer coefficients,
+		\[
+		\{ax^2+bx+c \;:\; a,b,c\in\Z\}\ \approx\ \Z\times\Z\times\Z ,
+		\]
+		is countable. In the same way, for every $n\in\Z^+$ the set $P_n$ of polynomials of degree $n$ with integer coefficients is equipotent to a subset of $\Z^{n+1}$, hence countable. Therefore the set $P=\bigcup_{n\in\Z^+}P_n$ of all non-zero polynomials with integer coefficients is a countable union of countable sets, hence countable. Each $p\in P$ has only finitely many roots, so the set of algebraic numbers
+		\[
+		\bigcup_{p\in P}\{x : p(x)=0\}
+		\]
+		is a countable union of finite sets, hence countable.
+	\end{proof}
+	
+	\begin{remark}
+		The \textbf{gamma} (Euler) constant 
+		\[
+		\gamma=\lim_{n\to\infty}\Bigl(\sum_{k=1}^{n}\frac1k-\ln n\Bigr).
+		\] 
+		is known to be not \textbf{Algebraic}
+	\end{remark}
+	
+	\subsection{Infinite Sets Contain Denumerable Subsets}
+	
+	\begin{exercise}[Problem]
+		\label{ex:infdenum}
+		Any infinite set contains a denumerable subset.
+	\end{exercise}
+	
+	\begin{proof}[Solution]
+		Let $A$ be an infinite set. Then $A\neq\emptyset$. Take $a_1\in A$. Now $A\setminus\{a_1\}\neq\emptyset$ (otherwise $A$ would be finite), so we may take $a_2\in A\setminus\{a_1\}$. Continuing in this way, having chosen $a_1,\dots,a_{n-1}$, the set $A\setminus\{a_1,\dots,a_{n-1}\}$ is non-empty and we take
+		\[
+		a_n\in A\setminus\{a_1,\dots,a_{n-1}\},
+		\]
+		that is, $a_n$ is different from $a_1,\dots,a_{n-1}$. Then $\{a_1,a_2,a_3,\dots\}\subseteq A$ is a list of distinct terms, so it is a denumerable subset of $A$.
+	\end{proof}
+	
+	\subsection{Cantor's Theorem}
+	
+	\begin{theorem}[Cantor]
+		\label{thm:cantor}
+		No set is equipotent to its power set. That is, $A\not\approx\Pow(A)$ for every set $A$.
+	\end{theorem}
+	
+	\begin{proof}
+		Suppose that $f:A\to\Pow(A)$, $x\mapsto f(x)$, is a function. We prove that $f$ is \textbf{not onto}. Let
+		\[
+		E=\{x\in A : x\notin f(x)\}.
+		\]
+		Then $E\subseteq A$, so $E\in\Pow(A)$. We claim that $E$ cannot be the image of any element of $A$! If there were $x_0\in A$ such that $E=f(x_0)$, then
+		\[
+		x_0\in E \iff x_0\notin E \qquad\text{(contradiction).}
+		\]
+		Hence there is no bijection $A\to\Pow(A)$.
+	\end{proof}
+	
+	\begin{remark}
+		On the other hand, there does exist a one-to-one function
+		\[
+		f:A\to\Pow(A),\qquad x\mapsto\{x\}.
+		\]
+		So, by Cantor's theorem, we get an endless chain of ``bigger and bigger'' sets
+		\[
+		A\ \to\ \Pow(A)\ \to\ \Pow(\Pow(A))\ \to\ \cdots
+		\]
+	\end{remark}
+	
+	\begin{exercise}
+		If $A\approx B$, then $\Pow(A)\approx\Pow(B)$, the converse work only for finite sets
+	\end{exercise}
+	
+	\begin{theorem}
+		\label{thm:01P}
+		$[0,1]\approx\Pow(\N)$.
+	\end{theorem}
+	
+	\begin{proof}
+		\textbf{Step 1: $\Pow(\N)\approx\{0,1\}^{\N}$.} To a set $A\subseteq\N$ we associate its characteristic sequence
+		\[
+		A\ \longmapsto\ \chi_A,\qquad
+		\chi_A(n)=\begin{cases}0 & n\in A,\\ 1 & n\notin A.\end{cases}
+		\]
+		The map $A\mapsto\chi_A$ is bijective.
+		
+		\medskip
+		\noindent\textbf{Step 2: binary expansions.} Every $x\in[0,1]$ can be written as
+		\[
+		x=\frac{a_1}{2}+\frac{a_2}{2^2}+\frac{a_3}{2^3}+\cdots,\qquad a_k\in\{0,1\},
+		\]
+		that is, $x=(0.a_1a_2a_3\cdots a_k\cdots)_2$. The digits are found by repeated halving: $a_1=0$ if $x$ lies in the left half and $a_1=1$ if it lies in the right half of $[0,1]$, and so on with $a_2,a_3,\dots$
+		
+		\begin{center}
+			\begin{tikzpicture}[scale=1.0, font=\sffamily]
+				\draw[thick] (0,0) -- (10,0);
+				\foreach \x in {0,5,10,2.5}
+				\draw (\x,0.1) -- (\x,-0.1);
+				\node[below] at (0,-0.1) {$0$};
+				\node[below] at (5,-0.1) {$\tfrac12$};
+				\node[below] at (2.5,-0.1) {$\tfrac14$};
+				\node[below] at (10,-0.1) {$1$};
+				\node[primaryColor, above] at (2.5,0.2) {$a_1=0$};
+				\node[primaryColor, above] at (7.5,0.2) {$a_1=1$};
+				\node[cautionColor, font=\small, align=center] at (5,1.4) {$\tfrac12=(0.0111\cdots)_2=(0.1000\cdots)_2$\\two expansions};
+				\draw[->, >=stealth, cautionColor] (5,1.0) -- (5,0.15);
+			\end{tikzpicture}
+		\end{center}
+		
+		\noindent Thus the map $\{0,1\}^{\N}\to[0,1]$, $(a_k)\mapsto\sum_{k}a_k2^{-k}$, is onto.
+	\end{proof}
+
+	% ==========================================================
+	%                       LECTURE 14
+	% ==========================================================
+	\lecturetitle{14}{Separable Spaces}
+	% \textit{Date: Nov 28, 2026}
+	
+	\subsection{Separable Spaces}
+	
+	\begin{definition}{Separable Space}
+		A metric space $(M,d)$ is called \textbf{separable} if it contains a countable dense subset.
+	\end{definition}
+	
+	\begin{example}
+		$\Q$ is dense in $\R$ with the usual metric, and $\Q$ is countable. Then $\R$ is separable. That is, the space $\R$ with the usual distance is separable because $\Q$ is countable.
+	\end{example}
+	
+
+	\begin{example}
+		But $\R$ with the discrete metric is \textbf{not} separable. Indeed, in the discrete metric $B(x;1)=\{x\}$, so every subset of $\R$ is closed; hence a dense subset $D$ satisfies $D=\cl D=\R$, which is uncountable.
+	\end{example}
+	
+	\begin{example}
+		The space $C_\infty[a,b]$ of all continuous functions $f:[a,b]\to\K$ (where $\K=\R$ or $\C$) with the distance
+		\[
+		d_\infty(f,g)=\max_{x\in[a,b]}|f(x)-g(x)|
+		\]
+	\end{example}
+	
+	\subsection{The Space $\ell_\infty$}
+	
+	\begin{definition}{The Space $\ell_\infty$}
+		The space $\ell_\infty$ is the set of all bounded sequences,
+		\[
+		\ell_\infty:=\Bigl\{(a_n)_{n=1}^{\infty} : \sup_n|a_n|<\infty\Bigr\},
+		\]
+		with the distance
+		\[
+		d_\infty\bigl((a_n),(b_n)\bigr)=\sup_n|a_n-b_n|.
+		\]
+	\end{definition}
+	
+	\begin{exercise}
+		Prove that $d_\infty$ is a (well-defined) metric on $\ell_\infty$.
+	\end{exercise}
+	
+	\noindent Two important subspaces of $\ell_\infty$ are
+	\[
+	c_0=\{\text{sequences converging to zero}\}\ \subseteq\ c=\{\text{convergent sequences}\}\ \subseteq\ \ell_\infty .
+	\]
+	
+	\begin{theorem}
+		$\ell_\infty$ is not separable.
+	\end{theorem}
+	
+	\begin{proof}
+		Let $S=\{(a_n) : a_n\in\{0,1\}\}\subseteq\ell_\infty$. It is the set of all sequences of zeros and ones, hence \textbf{uncountable}. If $s\neq s'$ in $S$, they differ in at least one coordinate, so $d_\infty(s,s')=1$. Hence the balls $B(s;\tfrac12)$, $s\in S$, are pairwise disjoint. A dense set has a point in every ball, so it has a point in each of these uncountably many disjoint balls. Therefore any dense subset of $\ell_\infty$ must be uncountable.
+	\end{proof}
+	
+	\begin{remark}
+		Any dense set has a point in any ball (so balls are ``not of interest'' for dense sets individually). The idea is illustrated by the points $e_1=(1,0,0,\dots)$, $e_2=(0,1,0,\dots)$, $e_3=(0,0,1,\dots)$, which are at mutual distance $1$ in $\ell_\infty$, so the balls of radius $\tfrac12$ around them are disjoint:
+		\begin{center}
+			\begin{tikzpicture}[scale=1.0, font=\sffamily]
+				\coordinate (a) at (0,0);
+				\coordinate (b) at (3,0);
+				\coordinate (c) at (1.5,2.6);
+				\foreach \p in {a,b,c}{
+					\draw[thick, primaryColor, fill=primaryColor, fill opacity=0.1] (\p) circle (0.75);
+					\fill (\p) circle (1.8pt);
+				}
+				\draw[thin, gray] (a) -- (b) node[midway, below, font=\small] {$1$};
+				\draw[thin, gray] (a) -- (c) node[midway, left, font=\small] {$1$};
+				\draw[thin, gray] (b) -- (c) node[midway, right, font=\small] {$1$};
+				\node[below left, font=\small] at (a) {$e_1$};
+				\node[below right, font=\small] at (b) {$e_2$};
+				\node[above, font=\small] at (c) {$e_3$};
+				\node[primaryColor, font=\small] at (-1.2,0.9) {radius $\tfrac12$};
+			\end{tikzpicture}
+		\end{center}
+	\end{remark}
+	
+	\subsection{The Spaces $\ell_1$ and $\ell_2$}
+	
+	\begin{definition}{The Spaces $\ell_1$ and $\ell_2$}
+		\[
+		\ell_1:=\Bigl\{(a_n) : \sum_{n=1}^{\infty}|a_n|<\infty\Bigr\}\quad(\text{summable sequences}),
+		\qquad
+		\ell_2:=\Bigl\{(a_n) : \sum_{n=1}^{\infty}|a_n|^2<\infty\Bigr\}.
+		\]
+		Similarly one defines $\ell_p$ for $p\ge1$.
+	\end{definition}
+	
+	\begin{example}
+		$\bigl(\tfrac1n\bigr)_{n=1}^\infty\in\ell_2$ but $\bigl(\tfrac1n\bigr)_{n=1}^\infty\notin\ell_1$, since $\sum\tfrac1{n^2}<\infty$ while $\sum\tfrac1n=\infty$.
+	\end{example}
+	
+	
+	% ==========================================================
+	%                       LECTURE 15
+	% ==========================================================
+	\lecturetitle{15}{Structure of Open Subsets of $\R$}
+	% \textit{Date: Dec 1, 2026 }
+	
+	\subsection{Components of an Open Set}
+	
+	\begin{definition}{Component}
+		By a \textbf{component} of an open set $G$, we mean a maximal open interval contained in $G$.
+	\end{definition}
+	
+	\subsection{The Structure Theorem}
+	
+	\begin{theorem}[Structure Theorem for Open Subsets of $\R$]
+		\label{thm:structure}
+		Any open subset $G$ of $\R$ (with the usual metric) is a countable union of pairwise disjoint open intervals
+		\[
+		G=\bigcup_{n\in\Z^+}I_n .
+		\]
+		This expression is unique (up to permutations). Each $I_n$ is called a \textbf{component} of $G$.
+	\end{theorem}
+	
+	\begin{proof}
+		For any $x\in G$, $x$ is an interior point of $G$. Let
+		\[
+		I_x=\bigcup_{\substack{x\in I\subseteq G\\ I\ \text{open interval}}} I .
+		\]
+		Note that the union is an open interval (a union of open intervals all containing $x$) which is maximal in $G$. If $J$ is an open interval, $x\in J\subseteq G$, then $J$ is one of the elements in the union, so $J\subseteq I_x$.
+
+		\medskip
+		\noindent\emph{The rest of the proof will be continued.}
+	
+	\end{proof}
 	
 \end{document}
