@@ -315,7 +315,7 @@
 		First and foremost, I would like to express my sincere gratitude to \textbf{Prof. Moemen Abu-risha}. These notes are based on his lectures, and I am deeply thankful for the foundational material he provided and his dedicated work with us.
 		
 		\vspace{1.5em}
-		Special thanks to my friends \textbf{Mohamed Alaa El-Din} and \textbf{Mina Basilious} for reviewing the proofs and refining the text and their contributaions.
+		Special thanks to my friends \textbf{Mohamed Alaa El-Din} and \textbf{Mina Basilious} for reviewing the proofs and refining the text and their contributions.
 	
 	}
 	
@@ -2595,8 +2595,9 @@ According to the pigeonhole principle, no finite set is equipotent to a proper s
 
 	\subsection{Algebraic Numbers}
 	
+	% Muhammed Alaa El-Din: I made the polynomial non-zero: every number is a root of the zero polynomial, so without this every number would be algebraic. I also named the opposite notion (transcendental), which is used below.
 	\begin{definition}{Algebraic Number}
-		A number is called \textbf{algebraic} if it is a root of a polynomial with integer coefficients.
+		A (real or complex) number is called \textbf{algebraic} if it is a root of a \emph{non-zero} polynomial with integer coefficients. A number that is not algebraic is called \textbf{transcendental}.
 	\end{definition}
 	
 	\begin{example}
@@ -2635,14 +2636,15 @@ According to the pigeonhole principle, no finite set is equipotent to a proper s
 		\sqrt5\bigl(6x(x^2+5)^2+40x^3\bigr)
 		=(x^2+5)^3+60x^2(x^2+5)-2.
 		\]
+		% Muhammed Alaa El-Din: I made the coefficients "integer" (the definition asks for integer coefficients, and they are integers here) and checked that the final polynomial is not the zero polynomial.
 		Squaring both sides once more eliminates $\sqrt5$ and yields a polynomial
-		equation with rational coefficients,
+		equation with integer coefficients,
 		\[
 		5\bigl(6x(x^2+5)^2+40x^3\bigr)^2
 		=\bigl((x^2+5)^3+60x^2(x^2+5)-2\bigr)^2.
 		\]
-		Hence $x=\sqrt[6]{2}+\sqrt5$ is a root of a polynomial with rational
-		coefficients, so $x$ is algebraic.
+		Hence $x=\sqrt[6]{2}+\sqrt5$ is a root of a non-zero polynomial with integer
+		coefficients (the right-hand side has degree $12$ and leading coefficient $1$, while the left-hand side has degree $10$, so moving everything to one side gives a non-zero polynomial), so $x$ is algebraic.
 	\end{example}
 	
 	\begin{theorem}
@@ -2650,23 +2652,35 @@ According to the pigeonhole principle, no finite set is equipotent to a proper s
 	\end{theorem}
 
 	\begin{proof}
-		The set of polynomials of degree $2$ with integer coefficients,
+		% Muhammed Alaa El-Din: I made three steps explicit: a set of polynomials of fixed degree is equipotent to a SUBSET of Z^{n+1} (the leading coefficient is non-zero), Z^{n+1} is countable (induction from Z x Z^+ ~ Z^+, Lecture 12), and a polynomial of degree n has at most n roots.
+		For $n\in\Z^+$ let $P_n$ be the set of polynomials of degree $n$ with integer coefficients. The map
 		\[
-		\{ax^2+bx+c \;:\; a,b,c\in\Z\}\ \approx\ \Z\times\Z\times\Z ,
+		a_nx^n+\cdots+a_1x+a_0\ \longmapsto\ (a_0,a_1,\dots,a_n)
 		\]
-		is countable. In the same way, for every $n\in\Z^+$ the set $P_n$ of polynomials of degree $n$ with integer coefficients is equipotent to a subset of $\Z^{n+1}$, hence countable. Therefore the set $P=\bigcup_{n\in\Z^+}P_n$ of all non-zero polynomials with integer coefficients is a countable union of countable sets, hence countable. Each $p\in P$ has only finitely many roots, so the set of algebraic numbers
+		is one-to-one from $P_n$ into $\Z^{n+1}$; its image is the subset where $a_n\neq0$ (for instance, $\{ax^2+bx+c : a,b,c\in\Z,\ a\neq0\}$ is equipotent to a subset of $\Z\times\Z\times\Z$). The set $\Z^{n+1}$ is countable: $\Z\approx\Z^+$ and $\Z^+\times\Z^+\approx\Z^+$ (Lecture~12), so by induction $\Z^{k+1}=\Z^{k}\times\Z\approx\Z^+\times\Z^+\approx\Z^+$. Hence each $P_n$ is countable, being equipotent to a subset of a countable set. Therefore the set $P=\bigcup_{n\in\Z^+}P_n$ of all non-constant polynomials with integer coefficients is a countable union of countable sets, hence countable. (A non-zero constant polynomial has no roots, so it contributes nothing.) A polynomial of degree $n$ has at most $n$ roots, so the set of algebraic numbers
 		\[
 		\bigcup_{p\in P}\{x : p(x)=0\}
 		\]
 		is a countable union of finite sets, hence countable.
 	\end{proof}
 	
+	% Muhammed Alaa El-Din: I made this corollary: it is the main reason for counting the algebraic numbers, and it was missing.
+	\begin{corollary}
+		\label{cor:transcendental}
+		Transcendental real numbers exist. In fact, the set of transcendental real numbers is uncountable.
+	\end{corollary}
+
+	\begin{proof}
+		By Lecture~12, $\oi{0}{1}$ is not denumerable; since it is infinite, it is not countable, and hence neither is $\R\supseteq\oi{0}{1}$ (a subset of a countable set is countable). If the set $T$ of transcendental real numbers were countable, then $\R=T\cup\{x\in\R : x \text{ algebraic}\}$ would be a union of two countable sets, hence countable, a contradiction.
+	\end{proof}
+
+	% Muhammed Alaa El-Din: I made this remark correct. The original said that Euler's constant gamma is known not to be algebraic; this is FALSE as a statement of current knowledge: it is not even known whether gamma is irrational (a famous open problem). I kept gamma as an example of an open case and gave e and pi as numbers that are proven to be transcendental.
 	\begin{remark}
-		The \textbf{gamma} (Euler) constant 
+		Proving that a \emph{specific} number is transcendental is much harder than proving that transcendental numbers exist. The numbers $e$ (Hermite, 1873) and $\pi$ (Lindemann, 1882) are known to be transcendental. On the other hand, for Euler's constant
 		\[
-		\gamma=\lim_{n\to\infty}\Bigl(\sum_{k=1}^{n}\frac1k-\ln n\Bigr).
-		\] 
-		is known to be not \textbf{Algebraic}
+		\gamma=\lim_{n\to\infty}\Bigl(\sum_{k=1}^{n}\frac1k-\ln n\Bigr)
+		\]
+		it is not even known whether $\gamma$ is irrational, let alone whether it is transcendental.
 	\end{remark}
 	
 	\subsection{Infinite Sets Contain Denumerable Subsets}
@@ -2677,12 +2691,21 @@ According to the pigeonhole principle, no finite set is equipotent to a proper s
 	\end{exercise}
 	
 	\begin{proof}[Solution]
-		Let $A$ be an infinite set. Then $A\neq\emptyset$. Take $a_1\in A$. Now $A\setminus\{a_1\}\neq\emptyset$ (otherwise $A$ would be finite), so we may take $a_2\in A\setminus\{a_1\}$. Continuing in this way, having chosen $a_1,\dots,a_{n-1}$, the set $A\setminus\{a_1,\dots,a_{n-1}\}$ is non-empty and we take
+		Let $A$ be an infinite set. Then $A\neq\emptyset$. Take $a_1\in A$. Now $A\setminus\{a_1\}\neq\emptyset$ (otherwise $A=\{a_1\}$ would be finite, and by the pigeonhole principle a finite set is not equipotent to a proper subset of itself, Lecture~12), so we may take $a_2\in A\setminus\{a_1\}$. Continuing in this way, having chosen $a_1,\dots,a_{n-1}$, the set $A\setminus\{a_1,\dots,a_{n-1}\}$ is non-empty and we take
 		\[
 		a_n\in A\setminus\{a_1,\dots,a_{n-1}\},
 		\]
 		that is, $a_n$ is different from $a_1,\dots,a_{n-1}$. Then $\{a_1,a_2,a_3,\dots\}\subseteq A$ is a list of distinct terms, so it is a denumerable subset of $A$.
 	\end{proof}
+	
+	% Muhammed Alaa El-Din: I made a remark on this proof: it makes infinitely many choices one after another, which formally uses the axiom of (dependent) choice. With Dedekind's definition of infinite sets used in these notes, there is a short proof that makes only one choice.
+	\begin{remark}
+		The solution above makes infinitely many choices, one after another; formally this uses the axiom of (dependent) choice. With the definition of infinite sets used in these notes there is a proof that makes only one choice: let $f:A\to B$ be a bijection onto a proper subset $B\subsetneq A$ and take $a\in A\setminus B$. Then the elements
+		\[
+		a,\ f(a),\ f(f(a)),\ \dots
+		\]
+		are pairwise distinct: if $f^{m}(a)=f^{n}(a)$ with $m<n$, then, since $f$ is one-to-one, $a=f^{n-m}(a)\in B$, a contradiction.
+	\end{remark}
 	
 	\subsection{Cantor's Theorem}
 	
@@ -2698,9 +2721,10 @@ According to the pigeonhole principle, no finite set is equipotent to a proper s
 		\]
 		Then $E\subseteq A$, so $E\in\Pow(A)$. We claim that $E$ cannot be the image of any element of $A$! If there were $x_0\in A$ such that $E=f(x_0)$, then
 		\[
-		x_0\in E \iff x_0\notin E \qquad\text{(contradiction).}
+		x_0\in E \iff x_0\notin f(x_0) \iff x_0\notin E \qquad\text{(contradiction).}
 		\]
-		Hence there is no bijection $A\to\Pow(A)$.
+		Hence no function $A\to\Pow(A)$ is onto; in particular there is no bijection $A\to\Pow(A)$.
+		% Muhammed Alaa El-Din: I made the middle step (x_0 not in f(x_0) = E) explicit, and the conclusion slightly stronger: the proof shows that no function A -> P(A) is onto.
 	\end{proof}
 	
 	\begin{remark}
@@ -2714,30 +2738,39 @@ According to the pigeonhole principle, no finite set is equipotent to a proper s
 		\]
 	\end{remark}
 	
+	% Muhammed Alaa El-Din: I made the claim about the converse accurate. For finite sets the converse holds (2^m = 2^n gives m = n). For infinite sets it is not false but undecidable: it can be neither proved nor disproved from the usual axioms of set theory (ZFC).
 	\begin{exercise}
-		If $A\approx B$, then $\Pow(A)\approx\Pow(B)$, the converse work only for finite sets
+		If $A\approx B$, then $\Pow(A)\approx\Pow(B)$. Show also that the converse holds for finite sets: if $A$ and $B$ are finite and $\Pow(A)\approx\Pow(B)$, then $A\approx B$.
 	\end{exercise}
+
+	\begin{remark}
+		For infinite sets, the statement ``$\Pow(A)\approx\Pow(B)\Rightarrow A\approx B$'' can be neither proved nor disproved from the usual axioms of set theory (ZFC). So it is not that the converse ``fails'' for infinite sets; it simply cannot be proved there.
+	\end{remark}
 	
 	\begin{theorem}
 		\label{thm:01P}
 		$[0,1]\approx\Pow(\N)$.
 	\end{theorem}
 	
+	% Muhammed Alaa El-Din: I made this proof complete. The original only showed that (a_k) |-> sum a_k 2^{-k} maps {0,1}^N ONTO [0,1]. Because of double expansions such as 1/2 = (0.0111...)_2 = (0.1000...)_2 this map is not one-to-one, so it does not give a bijection. Steps 3-5 remove the countably many sequences that end in 1's. I also switched the characteristic sequence to the standard convention (1 for n in A); the original convention (0 for n in A) was also a bijection.
 	\begin{proof}
-		\textbf{Step 1: $\Pow(\N)\approx\{0,1\}^{\N}$.} To a set $A\subseteq\N$ we associate its characteristic sequence
+		Write $\Sigma=\{0,1\}^{\N}$ for the set of all sequences $(a_k)_{k\ge1}$ of zeros and ones (here $\N=\{1,2,3,\dots\}$).
+
+		\medskip
+		\noindent\textbf{Step 1: $\Pow(\N)\approx\Sigma$.} To a set $A\subseteq\N$ we associate its characteristic sequence
 		\[
 		A\ \longmapsto\ \chi_A,\qquad
-		\chi_A(n)=\begin{cases}0 & n\in A,\\ 1 & n\notin A.\end{cases}
+		\chi_A(n)=\begin{cases}1 & n\in A,\\ 0 & n\notin A.\end{cases}
 		\]
-		The map $A\mapsto\chi_A$ is bijective.
-		
+		The map $A\mapsto\chi_A$ is bijective: its inverse sends $(a_k)$ to $\{k : a_k=1\}$.
+
 		\medskip
 		\noindent\textbf{Step 2: binary expansions.} Every $x\in[0,1]$ can be written as
 		\[
 		x=\frac{a_1}{2}+\frac{a_2}{2^2}+\frac{a_3}{2^3}+\cdots,\qquad a_k\in\{0,1\},
 		\]
 		that is, $x=(0.a_1a_2a_3\cdots a_k\cdots)_2$. The digits are found by repeated halving: $a_1=0$ if $x$ lies in the left half and $a_1=1$ if it lies in the right half of $[0,1]$, and so on with $a_2,a_3,\dots$
-		
+
 		\begin{center}
 			\begin{tikzpicture}[scale=1.0, font=\sffamily]
 				\draw[thick] (0,0) -- (10,0);
@@ -2753,9 +2786,45 @@ According to the pigeonhole principle, no finite set is equipotent to a proper s
 				\draw[->, >=stealth, cautionColor] (5,1.0) -- (5,0.15);
 			\end{tikzpicture}
 		\end{center}
-		
-		\noindent Thus the map $\{0,1\}^{\N}\to[0,1]$, $(a_k)\mapsto\sum_{k}a_k2^{-k}$, is onto.
+
+		\noindent Thus the map $\Sigma\to[0,1]$, $(a_k)\mapsto\sum_{k}a_k2^{-k}$, is onto. It is \emph{not} one-to-one, because of double expansions as in the picture, so we remove them.
+
+		\medskip
+		\noindent\textbf{Step 3: $\Sigma\setminus D\approx[0,1[$.} Let $D\subseteq\Sigma$ be the set of sequences that are eventually $1$ (there is $N$ with $a_k=1$ for all $k>N$). $D$ is countable: $D=\bigcup_{N\ge0}D_N$, where $D_N$ is the set of sequences with $a_k=1$ for all $k>N$, which has $2^N$ elements. Define
+		\[
+		\Phi:\Sigma\setminus D\longrightarrow[0,1[,\qquad \Phi\bigl((a_k)\bigr)=\sum_{k=1}^{\infty}a_k2^{-k}.
+		\]
+		\begin{itemize}
+			\item \emph{$\Phi$ maps into $[0,1[$:} a sequence not in $D$ has $a_j=0$ for some $j$, so $\Phi((a_k))<\sum_k 2^{-k}=1$.
+			\item \emph{$\Phi$ is one-to-one:} let $(a_k)\neq(b_k)$ and let $k$ be the first index where they differ, say $a_k=0$, $b_k=1$. Since $(a_k)\notin D$, $a_j=0$ for some $j>k$, so $\sum_{j>k}a_j2^{-j}<\sum_{j>k}2^{-j}=2^{-k}$. Hence
+			\[
+			\Phi((b_k))-\Phi((a_k))=2^{-k}+\sum_{j>k}(b_j-a_j)2^{-j}\ \ge\ 2^{-k}-\sum_{j>k}a_j2^{-j}\ >\ 0 .
+			\]
+			\item \emph{$\Phi$ is onto:} let $x\in[0,1[$ and put $a_k=\lfloor 2^kx\rfloor-2\lfloor 2^{k-1}x\rfloor$. If $m=\lfloor 2^{k-1}x\rfloor$, then $2^kx\in[2m,2m+2[$, so $a_k\in\{0,1\}$. The sum telescopes (using $\lfloor x\rfloor=0$):
+			\[
+			s_n:=\sum_{k=1}^{n}a_k2^{-k}=\sum_{k=1}^{n}\Bigl(\frac{\lfloor 2^kx\rfloor}{2^k}-\frac{\lfloor 2^{k-1}x\rfloor}{2^{k-1}}\Bigr)=\frac{\lfloor 2^nx\rfloor}{2^n},
+			\]
+			so $0\le x-s_n<2^{-n}$ and $\sum_k a_k2^{-k}=x$. Finally $(a_k)\notin D$: if $a_k=1$ for all $k>N$, then $x-s_N=\sum_{k>N}2^{-k}=2^{-N}$, contradicting $x-s_N<2^{-N}$.
+		\end{itemize}
+
+		\medskip
+		\noindent\textbf{Step 4: $\Sigma\setminus D\approx\Sigma$.} The set $\Sigma\setminus D$ is infinite (it is equipotent to $[0,1[$), so by Exercise~\ref{ex:infdenum} it contains a denumerable subset $C$. The set $C\cup D$ is countable (a union of two countable sets) and infinite, hence denumerable. Listing $C$ and $C\cup D$ as sequences of distinct terms (Lecture~12) gives a bijection $g:C\cup D\to C$. Define $h:\Sigma\to\Sigma\setminus D$ by $h=g$ on $C\cup D$ and $h(s)=s$ otherwise. Since
+		\[
+		\Sigma=\bigl(\Sigma\setminus(C\cup D)\bigr)\sqcup(C\cup D)\qquad\text{and}\qquad \Sigma\setminus D=\bigl(\Sigma\setminus(C\cup D)\bigr)\sqcup C,
+		\]
+		$h$ is a bijection.
+
+		\medskip
+		\noindent\textbf{Step 5: conclusion.} By Lecture~12, $[0,1[\,\approx\,]0,1]\approx\oi{0}{1}\approx[0,1]$. Hence
+		\[
+		\Pow(\N)\ \approx\ \Sigma\ \approx\ \Sigma\setminus D\ \approx\ [0,1[\ \approx\ [0,1]. \qedhere
+		\]
 	\end{proof}
+
+	% Muhammed Alaa El-Din: I made this takeaway: combining the theorem with Lecture 12 gives a second proof that R is uncountable.
+	\begin{takeaway}
+		Combining the theorem with Lecture~12: $\R\approx\oi{0}{1}\approx[0,1]\approx\Pow(\N)$. By Cantor's Theorem, $\Pow(\N)\not\approx\N$, which gives a second proof that $\R$ is uncountable.
+	\end{takeaway}
 
 	% ==========================================================
 	%                       LECTURE 14
@@ -2775,20 +2844,33 @@ According to the pigeonhole principle, no finite set is equipotent to a proper s
 	
 
 	\begin{example}
-		But $\R$ with the discrete metric is \textbf{not} separable. Indeed, in the discrete metric $B(x;1)=\{x\}$, so every subset of $\R$ is closed; hence a dense subset $D$ satisfies $D=\cl D=\R$, which is uncountable.
+		But $\R$ with the discrete metric is \textbf{not} separable. Indeed, in the discrete metric $B(x;1)=\{x\}$, so every point of every set is an interior point: every subset of $\R$ is open, hence (taking complements) every subset of $\R$ is closed; hence a dense subset $D$ satisfies $D=\cl D=\R$, which is uncountable (Lecture~12).
+		% Muhammed Alaa El-Din: I made the step "every subset is closed" justified (every subset is open, so every complement is open).
 	\end{example}
 	
+	% Muhammed Alaa El-Din: I made this example complete: it stopped after describing the space, without saying what it shows. It is the standard example of a separable function space, and the proof uses the Weierstrass Approximation Theorem of Lecture 9.
 	\begin{example}
 		The space $C_\infty[a,b]$ of all continuous functions $f:[a,b]\to\K$ (where $\K=\R$ or $\C$) with the distance
 		\[
 		d_\infty(f,g)=\max_{x\in[a,b]}|f(x)-g(x)|
 		\]
+		(the space $C[a,b]$ of Lecture~9) is \textbf{separable}: the polynomials with rational coefficients (coefficients in $\Q+i\Q$ when $\K=\C$) form a countable dense subset.
+
+		\smallskip
+		\noindent\emph{Countable.} For each degree $n$ these polynomials are equipotent to a subset of $\Q^{n+1}$ (respectively $(\Q\times\Q)^{n+1}$), which is countable since $\Q$ is countable (Lecture~12); a countable union of countable sets is countable.
+
+		\smallskip
+		\noindent\emph{Dense.} Let $\K=\R$, $f\in C_\infty[a,b]$ and $\varepsilon>0$. By the Weierstrass Approximation Theorem (Lecture~9) there is a polynomial $p(x)=\sum_{k=0}^{n}c_kx^k$ with $d_\infty(f,p)<\varepsilon/2$. Put $M=\max\{|a|,|b|,1\}$ and choose rationals $q_k$ with $|c_k-q_k|<\dfrac{\varepsilon}{2(n+1)M^n}$, and let $q(x)=\sum_{k=0}^{n}q_kx^k$. For $x\in[a,b]$ we have $|x|^k\le M^n$, so
+		\[
+		|p(x)-q(x)|\le\sum_{k=0}^{n}|c_k-q_k|\,|x|^k<(n+1)\cdot\frac{\varepsilon}{2(n+1)M^n}\cdot M^n=\frac{\varepsilon}{2},
+		\]
+		hence $d_\infty(f,q)<\varepsilon$. For $\K=\C$, apply this to $\operatorname{Re}f$ and $\operatorname{Im}f$ separately, each within $\varepsilon/2$.
 	\end{example}
 	
 	\subsection{The Space $\ell_\infty$}
 	
 	\begin{definition}{The Space $\ell_\infty$}
-		The space $\ell_\infty$ is the set of all bounded sequences,
+		The space $\ell_\infty$ is the set of all bounded sequences of numbers in $\K$ ($=\R$ or $\C$),
 		\[
 		\ell_\infty:=\Bigl\{(a_n)_{n=1}^{\infty} : \sup_n|a_n|<\infty\Bigr\},
 		\]
@@ -2806,17 +2888,30 @@ According to the pigeonhole principle, no finite set is equipotent to a proper s
 	\[
 	c_0=\{\text{sequences converging to zero}\}\ \subseteq\ c=\{\text{convergent sequences}\}\ \subseteq\ \ell_\infty .
 	\]
+	% Muhammed Alaa El-Din: I made the reason for the last inclusion explicit.
+	(The last inclusion holds because every convergent sequence is bounded.)
 	
 	\begin{theorem}
 		$\ell_\infty$ is not separable.
 	\end{theorem}
 	
+	% Muhammed Alaa El-Din: I made the two cited facts explicit: why S is uncountable (Cantor's Theorem, via Theorem [0,1] ~ P(N)), and why a dense set that meets uncountably many disjoint balls is uncountable (one point chosen in each ball gives a one-to-one map, and a subset of a countable set is countable).
 	\begin{proof}
-		Let $S=\{(a_n) : a_n\in\{0,1\}\}\subseteq\ell_\infty$. It is the set of all sequences of zeros and ones, hence \textbf{uncountable}. If $s\neq s'$ in $S$, they differ in at least one coordinate, so $d_\infty(s,s')=1$. Hence the balls $B(s;\tfrac12)$, $s\in S$, are pairwise disjoint. A dense set has a point in every ball, so it has a point in each of these uncountably many disjoint balls. Therefore any dense subset of $\ell_\infty$ must be uncountable.
+		Let $S=\{(a_n) : a_n\in\{0,1\}\}\subseteq\ell_\infty$, the set of all sequences of zeros and ones.
+
+		\smallskip
+		\noindent\emph{$S$ is uncountable.} By Step~1 of Theorem~\ref{thm:01P}, $S\approx\Pow(\Z^+)$. The set $\Pow(\Z^+)$ is infinite, so if it were countable it would be denumerable, i.e.\ equipotent to $\Z^+$, contradicting Cantor's Theorem~\ref{thm:cantor}.
+
+		\smallskip
+		\noindent\emph{Disjoint balls.} If $s\neq s'$ in $S$, they differ in at least one coordinate, where $|s_n-s'_n|=1$; so $d_\infty(s,s')=1$. Hence the balls $B(s;\tfrac12)$, $s\in S$, are pairwise disjoint: a point $t$ in $B(s;\tfrac12)\cap B(s';\tfrac12)$ would give $d_\infty(s,s')\le d_\infty(s,t)+d_\infty(t,s')<1$.
+
+		\smallskip
+		\noindent\emph{A dense set is uncountable.} Let $D$ be dense in $\ell_\infty$. Each $s\in S$ lies in $\cl D$, so by Theorem~\ref{thm:closure} some sequence in $D$ converges to $s$, and some term of it lies in $B(s;\tfrac12)$. Choose such a point $d_s\in D\cap B(s;\tfrac12)$ for each $s\in S$. Since the balls are disjoint, $s\mapsto d_s$ is one-to-one, so $D$ contains a subset equipotent to the uncountable set $S$. As a subset of a countable set is countable, $D$ is uncountable. Hence $\ell_\infty$ has no countable dense subset.
 	\end{proof}
 	
+	% Muhammed Alaa El-Din: I made the unclear sentence about balls being "not of interest" disappear; its content (a dense set meets every ball) is now in the proof above.
 	\begin{remark}
-		Any dense set has a point in any ball (so balls are ``not of interest'' for dense sets individually). The idea is illustrated by the points $e_1=(1,0,0,\dots)$, $e_2=(0,1,0,\dots)$, $e_3=(0,0,1,\dots)$, which are at mutual distance $1$ in $\ell_\infty$, so the balls of radius $\tfrac12$ around them are disjoint:
+		The idea of the proof is illustrated by the points $e_1=(1,0,0,\dots)$, $e_2=(0,1,0,\dots)$, $e_3=(0,0,1,\dots)$, which are at mutual distance $1$ in $\ell_\infty$, so the balls of radius $\tfrac12$ around them are disjoint:
 		\begin{center}
 			\begin{tikzpicture}[scale=1.0, font=\sffamily]
 				\coordinate (a) at (0,0);
@@ -2867,13 +2962,14 @@ According to the pigeonhole principle, no finite set is equipotent to a proper s
 	
 	\subsection{The Structure Theorem}
 	
+	% Muhammed Alaa El-Din: I made the statement precise: "countable" includes finite (G = ]0,1[ has a single component, so indexing by all n in Z^+ is wrong in general), and components can be unbounded (G = R).
 	\begin{theorem}[Structure Theorem for Open Subsets of $\R$]
 		\label{thm:structure}
-		Any open subset $G$ of $\R$ (with the usual metric) is a countable union of pairwise disjoint open intervals
+		Any open subset $G$ of $\R$ (with the usual metric) is the union of a countable (finite or denumerable) family of pairwise disjoint open intervals, which may be unbounded (such as $\oi{0}{\infty}$, or $\R$ itself); for $G=\emptyset$ the family is empty:
 		\[
-		G=\bigcup_{n\in\Z^+}I_n .
+		G=\bigcup_{n}I_n .
 		\]
-		This expression is unique (up to permutations). Each $I_n$ is called a \textbf{component} of $G$.
+		This expression is unique up to the order of the intervals. Each $I_n$ is called a \textbf{component} of $G$.
 	\end{theorem}
 	
 	\begin{proof}
@@ -2881,10 +2977,37 @@ According to the pigeonhole principle, no finite set is equipotent to a proper s
 		\[
 		I_x=\bigcup_{\substack{x\in I\subseteq G\\ I\ \text{open interval}}} I .
 		\]
-		Note that the union is an open interval (a union of open intervals all containing $x$) which is maximal in $G$. If $J$ is an open interval, $x\in J\subseteq G$, then $J$ is one of the elements in the union, so $J\subseteq I_x$.
+		% Muhammed Alaa El-Din: I made the two claims about I_x justified: why the union is an interval (intervals with a common point) and why it contains x (x is an interior point). The rest of the proof (steps 2-6 below) was missing; I wrote it, see the comment there.
+		Note that $I_x$ contains $x$: since $x$ is an interior point of $G$, there is $r>0$ with $\oi{x-r}{x+r}\subseteq G$, and this interval is one of those in the union. $I_x$ is open, being a union of open sets. It is an interval: if $y<z<w$ with $y,w\in I_x$, then $y\in I$ and $w\in J$ for open intervals $I,J\subseteq G$ that contain $x$; the union of two intervals with a common point is an interval, so $z\in I\cup J\subseteq I_x$. Hence $I_x$ is an open interval, and it is maximal in $G$. If $J$ is an open interval, $x\in J\subseteq G$, then $J$ is one of the elements in the union, so $J\subseteq I_x$.
+
+		% Muhammed Alaa El-Din: I made the rest of this proof (it was left unfinished in the lecture): G is the union of the I_x, two of them are equal or disjoint, the I_x are exactly the components, there are countably many of them (one rational in each), and the decomposition is unique.
+		\noindent\textbf{$G$ is the union of the $I_x$.} For every $x\in G$ we have $x\in I_x\subseteq G$, hence
+		\[
+		G=\bigcup_{x\in G}I_x .
+		\]
 
 		\medskip
-		\noindent\emph{The rest of the proof will be continued.}
+		\noindent\textbf{two of the $I_x$ are equal or disjoint.} Let $x,y\in G$ and suppose $z\in I_x\cap I_y$. Then $I_x\cup I_y$ is an open interval (two open intervals with the common point $z$), it contains $x$ and it is contained in $G$. By maximality of $I_x$, $I_x\cup I_y\subseteq I_x$, so $I_y\subseteq I_x$. In the same way $I_x\subseteq I_y$. Hence $I_x=I_y$.
+
+		\medskip
+		\noindent\textbf{the $I_x$ are exactly the components of $G$.} Each $I_x$ is a component: if $J$ is an open interval with $I_x\subseteq J\subseteq G$, then $x\in J$, so $J\subseteq I_x$ by Step~1. Conversely, let $I$ be a component of $G$ and $x\in I$. Then $I\subseteq I_x$ by the definition of $I_x$, and $I_x$ is an open interval in $G$, so $I=I_x$ by maximality of $I$.
+
+		\medskip
+		\noindent So, by the aformentioned points, $G$ is the union of its components, and distinct components are disjoint.
+
+		\medskip
+		\noindent\textbf{there are countably many components.} List the rationals as $\Q=\{r_1,r_2,r_3,\dots\}$ (Lecture~12). Every component $I$ is a non-empty open interval, so it contains a rational number, since $\Q$ is dense in $\R$ (Lecture~9). Let $n(I)$ be the smallest index $n$ with $r_n\in I$. If $I\neq I'$ are components, they are disjoint (Step~3), so $r_{n(I)}\notin I'$ and $n(I)\neq n(I')$. Thus $I\mapsto n(I)$ is a one-to-one map from the set of components into $\Z^+$, and the set of components is countable (finite or denumerable). Numbering the components $I_1,I_2,\dots$ gives
+		\[
+		G=\bigcup_{n}I_n .
+		\]
+
+		\medskip
+		\noindent\textbf{uniqueness.} Suppose $G=\bigcup_{m}J_m$, where the $J_m$ are non-empty, pairwise disjoint open intervals. We show that each $J_m$ is a component of $G$; then, since every point $x\in G$ lies in some $J_m$ and $J_m=I_x$, the family $\{J_m\}$ is exactly the family of components.
+
+		\noindent Fix $m$, take $x\in J_m$ and write $J_m=\oi{\alpha}{\beta}$ with $-\infty\le\alpha<\beta\le\infty$. Since $J_m$ is an open interval in $G$ containing $x$, $J_m\subseteq I_x$. Suppose $J_m\neq I_x$, and take $w\in I_x\setminus J_m$; say $w\ge\beta$ (the case $w\le\alpha$ is symmetric). Then $\beta$ is finite and $x<\beta\le w$ with $x,w\in I_x$, so $\beta\in I_x\subseteq G$. As $\beta\notin J_m$, we have $\beta\in J_k$ for some $k\neq m$. Since $J_k$ is open, $\oi{\beta-\delta}{\beta+\delta}\subseteq J_k$ for some $\delta>0$; but this interval also contains points of $J_m=\oi{\alpha}{\beta}$ (those just below $\beta$), contradicting $J_k\cap J_m=\emptyset$. Hence $J_m=I_x$ is a component of $G$.
+
+		\medskip
+		\noindent This proves that $G$ is the union of countably many pairwise disjoint open intervals, namely its components, and that this decomposition is unique up to the order of the intervals.
 	
 	\end{proof}
 	
