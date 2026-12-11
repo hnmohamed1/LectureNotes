@@ -16,10 +16,12 @@
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
 \newcommand{\Fix}{\operatorname{Fix}}
 \newcommand{\orb}{\operatorname{orb}}
-% Muhammed Alaa El-Din: I made this new command: \Syl is used from Lecture 11 on but was never defined.
 \DeclareMathOperator{\Syl}{Syl}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Inn}{Inn}
 
 % --- COLOR PALETTE ---
 \definecolor{primaryColor}{RGB}{28, 54, 115}      % Dark Navy (Definitions / Primary)
@@ -4094,5 +4096,255 @@ The two alternatives are genuinely different: $\Z_4$ has an element of order $4$
 		\item Show that if $|G| = 168$ and $G$ has a normal subgroup of order $4$, then $G$ has a normal subgroup of order $28$.
 	\end{enumerate}
 \end{exercise}
+
+	\lecturetitle{16}{Solving Some Problems}
+	\rhead{Lecture 16}
+	% \textit{Date: Dec 2, 2026}
+	
+	% ==========================================================
+	\subsection{Dihedral and Quaternion Groups}
+	
+	\begin{recall}[Dihedral Group, Lecture 10]
+		\[
+		D_n = \langle a, b \mid a^n = b^2 = e,\ aba = b \rangle, \qquad |D_n| = 2n .
+		\]
+		In particular,
+		\[
+		D_4 = \langle a, b \mid a^4 = b^2 = e,\ aba = b \rangle .
+		\]
+	\end{recall}
+	
+	% NOTE: the middle relation of Q_8 was hard to read in the handwriting; it is read as a^2 = b^2.
+	\begin{definition}{Quaternion Group $Q_8$}
+		\label{def:Q8}
+		\[
+		Q_8 = \langle a, b \mid a^4 = 1,\ a^2 = b^2,\ aba = b \rangle .
+		\]
+		It is called the \textbf{quaternion group} of order $8$.
+	\end{definition}
+	
+	% ------------------------------------------
+	\subsection{Groups of Order 8}
+
+	\begin{theorem}[Groups of Order 8]
+		\label{thm:order8}
+		Every group of order $8$ is isomorphic to one of the following groups:
+		\[
+		\Z_8, \qquad \Z_2 \times \Z_4, \qquad \Z_2 \times \Z_2 \times \Z_2, \qquad D_4, \qquad Q_8 .
+		\]
+	\end{theorem}
+	
+	\begin{proof}
+		Let $G$ be a group of order $8$.
+		
+		\vspace{0.5em}
+		\noindent \textbf{Case 1: $G$ is abelian.}
+		By the Fundamental Theorem of Finite Abelian Groups (Theorem~\ref{thm:fundamental}), $G$ is isomorphic to one of
+		\[
+		\Z_{2^3}, \qquad \Z_{2^2} \times \Z_2, \qquad \Z_2 \times \Z_2 \times \Z_2,
+		\]
+		the types being given by the partitions of $3$:
+		\[
+		\mathcal{P}(3) = \{(3),\ (2,1),\ (1,1,1)\}.
+		\]
+		
+		\vspace{0.5em}
+		\noindent \textbf{Case 2: $G$ is non-abelian.}
+		So we assume that $G$ is non-abelian. Then $G$ has no element of order $2^3$, and hence the elements of $G$ are of orders $1, 2, 4$.
+		
+		\begin{remark}
+			If $x^2 = e$ for all $x \in G$, then $G$ is abelian (Exercise~\ref{ex:square-abelian}, Lecture~2).
+		\end{remark}
+		
+		As $G$ is a non-abelian group, $G$ has an element of order $4$, say $a$. Put
+		\[
+		H = \langle a \rangle = \{e, a, a^2, a^3\}.
+		\]
+		Take $b \in G$, $b \notin H$. Then
+		\[
+		G = H \cup bH .
+		\]
+		Note that $H \trianglelefteq G$ (it has index $2$). Since $b \in G$ and $a \in H$, we have $bab^{-1} \in H$.
+		
+		\begin{remark}
+			$bab^{-1} \neq a$, since $G$ is non-abelian, and $|bab^{-1}| = |a|$.
+		\end{remark}
+		
+		Hence
+		\[
+		bab^{-1} = a^3 = a^{-1}
+		\quad \Longrightarrow \quad aba = b,
+		\]
+		which is the condition in the definitions of $D_4$ and $Q_8$.
+		
+		\vspace{0.5em}
+		\noindent \emph{Subcase} $|b| = 2$: then $b^2 = 1 = a^4$, and so
+		\[
+		G \cong D_4 .
+		\]
+		
+		\noindent \emph{Subcase} $|b| = 4$: then $b \notin H$, $|a^2| = 2$ and $a^2 = b^2$, so
+		\[
+		G \cong Q_8 .
+		\]
+	\end{proof}
+	
+	% ------------------------------------------
+	\subsection{Groups of Order 15}
+	
+	\begin{recall}
+		The ingredients used for groups of order $pq$:
+		\begin{enumerate}
+			\item If $G$ is abelian of square-free order, then $G$ is cyclic (Theorem~\ref{thm:squarefree}).
+			\item $p \nmid q - 1$ (and $q \nmid p - 1$) (Theorem~\ref{thm:pqnormal}).
+			\item Sylow subgroups: $\Z_p$, $\Z_q$, and $\Z_q \times \Z_p \cong \Z_{pq}$; the number of Sylow subgroups, and when a Sylow subgroup is unique (Theorem~\ref{thm:thirdsylow}).
+		\end{enumerate}
+	\end{recall}
+	
+
+	\begin{theorem}
+		\label{thm:order15}
+		Every group of order $15$ is cyclic.
+	\end{theorem}
+	
+	\begin{proof}
+		Since $3 \nmid 5 - 1$ and $5 \nmid 3 - 1$, $G$ is cyclic by Theorem~\ref{thm:pqcyclic}. We also verify this directly.
+		
+		\vspace{0.5em}
+		\noindent Since $|G| = 3 \cdot 5$, $G$ has a Sylow $3$-subgroup $P$ and a Sylow $5$-subgroup $Q$.
+		
+		\vspace{0.5em}
+		\noindent \textbf{Sylow $3$-subgroups.} $n_3 = 1 + 3k$, $k \geq 0$, and $1 + 3k \mid 3 \cdot 5$. So $k = 0$, and $n_3 = 1$. Hence $G$ has only one Sylow $3$-subgroup, so
+		\[
+		P \trianglelefteq G .
+		\]
+		
+		\vspace{0.5em}
+		\noindent \textbf{Sylow $5$-subgroups.} $n_5 = 1 + 5k$, $k \geq 0$, and $1 + 5k \mid 3 \cdot 5$. So $k = 0$, and $n_5 = 1$. Hence $G$ has only one Sylow $5$-subgroup, so
+		\[
+		Q \trianglelefteq G, \qquad |Q| = 5 .
+		\]
+		
+		\vspace{0.5em}
+		\noindent \textbf{Conclusion.} Since $P \trianglelefteq G$ and $Q \trianglelefteq G$, we have $PQ \leq G$ and
+		\[
+		|PQ| = \frac{|P|\,|Q|}{|P \cap Q|} = \frac{3 \cdot 5}{1} = 15 .
+		\]
+		Then
+		\[
+		G = P \times Q \cong \Z_3 \times \Z_5 \cong \Z_{15}. \qedhere
+		\]
+	\end{proof}
+	
+	% ------------------------------------------
+	\subsection{A Non-Simplicity Argument}
+	
+	\begin{example}
+		Show that a group $G$ of order $108$ is not simple.
+		
+		\vspace{0.5em}
+		\noindent \textbf{Solution:} $|G| = 108 = 2^2 \cdot 3^3$. Let $Q$ be a Sylow $3$-subgroup, $|Q| = 3^3$, and $P$ a Sylow $2$-subgroup, $|P| = 2^2$.
+		
+		\vspace{0.5em}
+		\noindent $n_3 = 1 + 3k$, $k \geq 0$, and $n_3 \mid 4$, so $k = 0$ or $k = 1$.
+		\begin{itemize}
+			\item If $k = 0$, then $n_3 = 1$, so $Q \trianglelefteq G$, and $G$ is not simple.
+			\item If $k = 1$, then $n_3 = 4$, so $G$ has four Sylow $3$-subgroups.
+		\end{itemize}
+		In the second case, $G$ has $4 \times 26 = 104$ elements of orders $3,\ 3^2,\ 3^3$. Thus $G$ has only four elements of orders $1, 2, 4$. Thus $G$ has only one Sylow $2$-subgroup $P$, $|P| = 4$,
+		\[
+		\Longrightarrow P \trianglelefteq G \Longrightarrow G \text{ is not simple.}
+		\]
+	\end{example}
+	
+	\lecturetitle{17}{Characteristic Subgroups}
+	\rhead{Lecture 17}
+	% \textit{Date: Dec 7, 2026}
+	
+	% ==========================================================
+	\subsection{Characteristic Subgroups}
+	
+	\begin{definition}{Characteristic Subgroup}
+		\label{def:char}
+		A subgroup $H$ of a group $G$ is called \textbf{characteristic} in $G$ if
+		\[
+		\varphi(H) \subseteq H \qquad \text{for every } \varphi \in \Aut(G).
+		\]
+		If $\varphi(H) = H$, we call it \textbf{invariant}. We denote it by
+		\[
+		H \operatorname{char} G .
+		\]
+	\end{definition}
+	
+	\begin{notation}{}
+		$\varphi(H) = \{ \varphi(h) \mid \text{for all } h \in H \}$.
+	\end{notation}
+	
+	% NOTE: the item labels (a)--(f) were partly unreadable in the handwriting (two items looked like "(d)");
+	% they are labelled (a)--(f) in the order in which they are listed in the notes.
+	\begin{proposition}[Properties of Characteristic Subgroups]
+		\label{prop:charprops}
+		Note that:
+		\begin{enumerate}[label=(\alph*)]
+			\item If $H \operatorname{char} G$, then $H \trianglelefteq G$.
+			\item For any group $G$, $Z(G) \operatorname{char} G$.
+			\item A subgroup of a cyclic group is characteristic.
+			\item The derived group $G'$ is characteristic in $G$, i.e.\ $G' \operatorname{char} G$.
+			\item If $K \operatorname{char} H$ and $H \trianglelefteq G$, then $K \trianglelefteq G$.
+			\item If $K \operatorname{char} H$ and $H \operatorname{char} G$, then $K \operatorname{char} G$.
+		\end{enumerate}
+	\end{proposition}
+	
+	% NOTE: the notes mention an assignment next to these items (the handwriting there is unclear);
+	% only the proofs of (a) and (e) are given in the notes, so only those are written below.
+	\begin{proof}[Proof of (a)]
+		Suppose that $H \operatorname{char} G$. Then for any $\alpha \in \Aut(G)$,
+		\[
+		\alpha(h) \in H \qquad \text{for all } h \in H.
+		\]
+		So, for any $g \in G$, let $\alpha = \alpha_g$ be the inner automorphism induced by $g$. Then
+		\[
+		\alpha_g(h) = g^{-1} h g \in H \qquad \text{for all } h \in H,\ g \in G.
+		\]
+		This means that $H \trianglelefteq G$.
+	\end{proof}
+	
+	\begin{remark}
+		The converse of (a) is not true in general (see the example below).
+	\end{remark}
+	
+	\begin{proof}[Proof of (e)]
+		As $H \trianglelefteq G$, we have $g^{-1} H g = H$ for $g \in G$. So for any inner automorphism $\tau_g \colon G \to G$ can be restricted to $H$ to determine an automorphism $\sigma_g$ of $H$ as follows:
+		\[
+		\tau_g|_H = \sigma_g \colon H \to H, \qquad h \mapsto g^{-1} h g .
+		\]
+		Since $K \operatorname{char} H$, we get $\sigma_g(K) \subseteq K$, i.e.
+		\[
+		g^{-1} k g \in K \qquad \text{for all } \sigma_g \in \Aut(H),\ g \in G .
+		\]
+		This means that $K \trianglelefteq G$.
+	\end{proof}
+	
+	\begin{caution}
+		$K \trianglelefteq H \trianglelefteq G \;\not\Longrightarrow\; K \trianglelefteq G$.
+	\end{caution}
+	
+	\begin{remark}
+		Let $H \leq G$. Then $H \trianglelefteq G$ if and only if $\alpha(H) = H$ for any inner automorphism $\alpha$ of $G$.
+	\end{remark}
+	
+	% NOTE: the group is read as (Q,+) and (Z,+) (written Q^+ and Z^+ in the notes), since x -> 2x is a
+	% homomorphism of the additive group. The notes use the automorphism x -> 2x and write alpha(H) != H
+	% (indeed alpha(Z) = 2Z != Z). Strictly, the inclusion alpha(H) \subseteq H is violated by x -> x/2.
+	\begin{example}
+		An example of $H \trianglelefteq G$ which is not characteristic. Let $G = (\Q, +)$ and $H = (\Z, +)$. Then $H \trianglelefteq G$ (as $G$ is abelian), but $H$ is not characteristic in $G$.
+		
+		\vspace{0.5em}
+		\noindent Consider an automorphism
+		\[
+		\alpha \colon \Q \to \Q, \qquad x \mapsto 2x .
+		\]
+		It is not inner (as $G$ is abelian, the only inner automorphism is the identity), and $\alpha(H) \neq H$.
+	\end{example}
 	
 \end{document}
