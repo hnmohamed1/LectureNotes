@@ -1342,16 +1342,20 @@
 	\end{theorem}
 	
 	% Muhammed Alaa El-Din: I made a proof for this theorem; it was stated without proof, yet it is used in Lecture 8 to prove that continuous images of compact sets are compact.
-	\begin{proof}
-		\textbf{($\Rightarrow$)} Let $G\subseteq Y$ be open and let $x_0\in f^{-1}[G]$. Then $f(x_0)\in G$, so there is $\varepsilon>0$ with $B_\rho(f(x_0);\varepsilon)\subseteq G$. By continuity at $x_0$ \hyperref[rem:contballs]{in the form of previous remark} there is $\delta>0$ with
-		\[
-		B_d(x_0;\delta)\subseteq f^{-1}\bigl[B_\rho(f(x_0);\varepsilon)\bigr]\subseteq f^{-1}[G].
-		\]
-		So every point of $f^{-1}[G]$ is an interior point, i.e.\ $f^{-1}[G]$ is open.
-		
-		\medskip
-		\noindent\textbf{($\Leftarrow$)} Let $x_0\in X$ and $\varepsilon>0$. The ball $B_\rho(f(x_0);\varepsilon)$ is open (Theorem~\ref{thm:openballopenset}), so by hypothesis $U = f^{-1}\bigl[B_\rho(f(x_0);\varepsilon)\bigr]$ is open in $X$. Since $x_0\in U$, there is $\delta>0$ with $B_d(x_0;\delta)\subseteq U$, which is continuity at $x_0$ \hyperref[rem:contballs]{by the previous Remark}.
-	\end{proof}
+\begin{proof}
+	\textbf{($\Rightarrow$)} Assume $f$ is continuous and let $G\subseteq Y$ be open. Take any $x_0\in f^{-1}[G]$, so $f(x_0)\in G$. Since $G$ is open, there is $\varepsilon>0$ with $B_\rho\bigl(f(x_0);\varepsilon\bigr)\subseteq G$. By the \hyperref[rem:contballs]{Remark on continuity in terms of open balls}, there is $\delta>0$ with
+	\[
+	B_d(x_0;\delta)\subseteq f^{-1}\Bigl[B_\rho\bigl(f(x_0);\varepsilon\bigr)\Bigr]\subseteq f^{-1}[G].
+	\]
+	So every point of $f^{-1}[G]$ is an interior point, and $f^{-1}[G]$ is open.
+
+	\medskip
+	\noindent\textbf{($\Leftarrow$)} Assume $f^{-1}[G]$ is open for every open $G\subseteq Y$. Fix $x_0\in X$ and $\varepsilon>0$. The ball $B_\rho\bigl(f(x_0);\varepsilon\bigr)$ is open (Theorem~\ref{thm:openballopenset}), so
+	\[
+	U=f^{-1}\Bigl[B_\rho\bigl(f(x_0);\varepsilon\bigr)\Bigr]
+	\]
+	is open in $X$ and contains $x_0$. Hence there is $\delta>0$ with $B_d(x_0;\delta)\subseteq U$, which is continuity at $x_0$ by the \hyperref[rem:contballs]{Remark on continuity in terms of open balls}.
+\end{proof}
 	
 	
 	% ==========================================================
