@@ -2070,6 +2070,24 @@ the class of the constant sequence $x,x,x,\dots$ (a constant sequence is clearly
 	\end{tikzpicture}
 \end{center}
 
+\subsection{$\varphi[X]$ is Dense in $X^{*}$}
+
+\begin{proposition}
+	\label{prop:phidense}
+	$\varphi[X]$ is dense in $X^{*}$.
+\end{proposition}
+
+\begin{proof}
+	Let $x^{*}=\bigl[\{x_n\}\bigr]\in X^{*}$ and let $\varepsilon>0$. Since $\{x_n\}$ is Cauchy, there is $N_\varepsilon\in\Z^+$ such that
+	\[
+	d(x_n,x_m)<\varepsilon/2 \qquad \forall\, m,n\ge N_\varepsilon .
+	\]
+	Then
+	\[
+	d^{*}\bigl(x^{*},\widehat{x_{N_\varepsilon}}\bigr)=\lim_{m\to\infty}d(x_m,x_{N_\varepsilon})\le\frac{\varepsilon}{2}<\varepsilon .
+	\]
+	So every ball around $x^{*}$ meets $\varphi[X]$. Taking $\varepsilon=\frac1k$ for $k=1,2,\dots$ gives a sequence in $\varphi[X]$ converging to $x^{*}$, so $x^{*}\in\cl{\varphi[X]}$ by Theorem~\ref{thm:closure}. Hence $\cl{\varphi[X]}=X^{*}$.
+\end{proof}
 \subsection{$X^{*}$ is Complete}
 
 It remains to prove that $(X^{*},d^{*})$ is complete. We first prove a general lemma, which reduces completeness to checking Cauchy sequences in a dense subset.
@@ -2126,7 +2144,7 @@ It remains to prove that $(X^{*},d^{*})$ is complete. We first prove a general l
 \end{theorem}
 
 \begin{proof}
-	By Proposition~\ref{prop:cauchyinphiX}, every Cauchy sequence in $\varphi[X]$ converges in $X^{*}$, and $\varphi[X]$ is dense in $X^{*}$. Apply Lemma~\ref{lem:densecomplete} with $Y=X^{*}$, $\rho=d^{*}$ and $A=\varphi[X]$.
+	By Proposition~\ref{prop:cauchyinphiX}, every Cauchy sequence in $\varphi[X]$ converges in $X^{*}$, and $\varphi[X]$ is dense in $X^{*}$ by Proposition~\ref{prop:phidense}. Apply Lemma~\ref{lem:densecomplete} with $Y=X^{*}$, $\rho=d^{*}$ and $A=\varphi[X]$.
 \end{proof}
 
 % Muhammed Alaa El-Din: I made a closing summary tying the results of this lecture back to the definition of a Cauchy completion in Lecture 10.
