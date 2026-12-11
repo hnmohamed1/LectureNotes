@@ -229,35 +229,27 @@
 		{\Huge \textbf{Abstract Algebra}}\\[0.6em]
 		{\Large \textbf{Lecture Notes}}\\[1.5em]
 		
-		% Central Figure: Hierarchy of Algebraic Structures
 		\vfill
-		\begin{tikzpicture}[scale=1.1, font=\sffamily]
-			
-			% Groups
-			\draw[fill=violet!30, draw=violet, thick] (0,0) rectangle (10,10);
-			\node[text=violet!90!black, font=\bfseries\Large, anchor=west] at (0.4, 9.5) {Groups};
-			
-			% Abelian Groups
-			\draw[fill=yellow!40, draw=olive, thick] (0.4, 0.4) rectangle (9.6, 9.0);
-			\node[text=olive!80!black, font=\bfseries\large, anchor=west] at (0.8, 8.5) {Abelian Groups};
-			
-			% Finitely Generated Abelian Groups
-			\draw[fill=green!20, draw=teal, thick] (0.8, 0.8) rectangle (9.2, 8.0);
-			\node[text=teal!90!black, font=\bfseries, anchor=west] at (1.2, 7.5) {Finitely Generated Abelian Groups};
-			
-			% Cyclic Groups
-			\draw[fill=green!40!black, fill opacity=0.25, draw=green!50!black, thick] (1.2, 1.2) rectangle (8.8, 7.0);
-			\node[text=green!50!black, font=\bfseries, anchor=west, opacity=1] at (1.6, 6.3) {Cyclic Groups};
-			
-			% Finite Cyclic Groups
-			\draw[fill=cyan!50, draw=blue!50, thick, fill opacity=0.9] (3.0, 2.0) rectangle (7.0, 5.6);
-			\node[text=blue!70!black, font=\bfseries, align=center] at (5.0, 4.8) {Finite Cyclic\\[0.3em]Groups};
-			
-			% Z_n 
-			\draw[fill=red!40, draw=red, thick, fill opacity=1] (5.0, 3.2) circle (0.6);
-			\node[text=red!80!black, font=\bfseries] at (5.0, 3.2) {$\Z_n$};
-			
-		\end{tikzpicture}
+		\begin{center}
+			\resizebox{!}{0.36\textheight}{%
+				\begin{tikzpicture}[font=\sffamily]
+					\draw[thick, gray!35] (0,0) circle (2.0);
+					\foreach \i in {0,...,11} {
+						\fill[primaryColor] ({90-30*\i}:2.0) circle (1.8pt);
+						\node[font=\scriptsize, text=primaryColor]
+						at ({90-30*\i}:2.30) {$\i$};
+					}
+					\foreach \i in {0,...,11} {
+						\pgfmathtruncatemacro{\j}{mod(\i+5,12)}
+						\draw[->, thick, cautionColor, >=stealth,
+						shorten >=3pt, shorten <=3pt]
+						({90-30*\i}:2.0) -- ({90-30*\j}:2.0);
+					}
+					\node[primaryColor, font=\small\bfseries] at (0,-2.9)
+					{$\Z_{12}=\langle 5\rangle$;\quad step $+5 \pmod{12}$};
+				\end{tikzpicture}%
+			}
+		\end{center}
 		\vfill
 		
 		% Author and Lecturer Details
