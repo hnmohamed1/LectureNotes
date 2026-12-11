@@ -22,6 +22,7 @@
 \newcommand{\cl}[1]{\overline{#1}}
 \newcommand{\oi}[2]{\left]#1,#2\right[}
 \newcommand{\Pow}{\mathcal{P}}
+\newcommand{\CX}{\mathcal{C}(X)}
 
 % --- COLOR PALETTE ---
 \definecolor{primaryColor}{RGB}{28, 54, 115}      % Dark Navy (Definitions / Primary)
@@ -847,13 +848,22 @@
 	\end{remark}
 	
 	% Muhammed Alaa El-Din: I made the answer to part (2) more precise: equality fails, but the inclusion (E_1 \cap E_2)' \subseteq E_1' \cap E_2' always holds.
-	\begin{exercise}[True or false?]
+	\begin{exercise}
+		Decide which of $=,\ \subseteq,\ \supseteq$ holds:
 		\label{ex:accum.ofintersectoin}
 		\begin{enumerate}[label=(\arabic*)]
-			\item $(E_1\cup E_2)' \overset{?}{=} E_1'\cup E_2'$ \quad (\textbf{true})
-			\item $(E_1\cap E_2)' \overset{?}{=} E_1'\cap E_2'$ \quad (\textbf{false} in general; only $(E_1\cap E_2)' \subseteq E_1'\cap E_2'$ holds)
+			\item $(E_1\cup E_2)' \ \square \ E_1'\cup E_2'$,
+			\item $(E_1\cap E_2)' \ \square \ E_1'\cap E_2'$. 
 		\end{enumerate}
 	\end{exercise}
+	
+	\begin{proof}[Solution]
+		It will be as follows:
+		\begin{enumerate}
+			\item \textbf{Part 1:} Equality holds,
+			\item  \textbf{Part 2:} Equality does not hold in general; only $(E_1\cap E_2)' \subseteq E_1'\cap E_2'$ holds
+		\end{enumerate}
+	\end{proof}
 	
 	\begin{example}[Counterexample to Part (2) of Exercise~\ref{ex:accum.ofintersectoin}]
 		Let $E_1=\,]0,1[$ and $E_2=\,]1,2[$. Then
@@ -1145,7 +1155,7 @@
 	\end{theorem}
 	
 	\begin{exercise}
-		Prove Theorem~\ref{thm:cauchylimitpoint}. \textit{(Assignment.)}
+		Prove Theorem~\ref{thm:cauchylimitpoint}.
 	\end{exercise}
 	
 	\begin{theorem}
@@ -1154,7 +1164,7 @@
 	\end{theorem}
 	
 	\begin{exercise}
-		Prove Theorem~\ref{thm:cauchy_converges}. \textit{(Assignment.)}
+		Prove Theorem~\ref{thm:cauchy_converges}.
 	\end{exercise}
 	
 	% ==========================================================
@@ -1309,6 +1319,7 @@
 	\subsection{Continuity in Terms of Open Balls}
 	
 	\begin{remark}
+	\label{rem:contballs}
 		Continuity at a point $x_0$ can be written in terms of open balls. The condition
 		\[
 		\forall \varepsilon>0 \ \ \exists \delta>0 \ \text{ s.t. } \ \forall x\in X \quad d(x,x_0)<\delta \implies \rho\bigl(f(x),f(x_0)\bigr)<\varepsilon
@@ -1332,14 +1343,14 @@
 	
 	% Muhammed Alaa El-Din: I made a proof for this theorem; it was stated without proof, yet it is used in Lecture 8 to prove that continuous images of compact sets are compact.
 	\begin{proof}
-		\textbf{($\Rightarrow$)} Let $G\subseteq Y$ be open and let $x_0\in f^{-1}[G]$. Then $f(x_0)\in G$, so there is $\varepsilon>0$ with $B_\rho(f(x_0);\varepsilon)\subseteq G$. By continuity at $x_0$ (in the form of the previous Remark) there is $\delta>0$ with
+		\textbf{($\Rightarrow$)} Let $G\subseteq Y$ be open and let $x_0\in f^{-1}[G]$. Then $f(x_0)\in G$, so there is $\varepsilon>0$ with $B_\rho(f(x_0);\varepsilon)\subseteq G$. By continuity at $x_0$ \hyperref[rem:contballs]{in the form of previous remark} there is $\delta>0$ with
 		\[
 		B_d(x_0;\delta)\subseteq f^{-1}\bigl[B_\rho(f(x_0);\varepsilon)\bigr]\subseteq f^{-1}[G].
 		\]
 		So every point of $f^{-1}[G]$ is an interior point, i.e.\ $f^{-1}[G]$ is open.
 		
 		\medskip
-		\noindent\textbf{($\Leftarrow$)} Let $x_0\in X$ and $\varepsilon>0$. The ball $B_\rho(f(x_0);\varepsilon)$ is open (Theorem~\ref{thm:openballopenset}), so by hypothesis $U = f^{-1}\bigl[B_\rho(f(x_0);\varepsilon)\bigr]$ is open in $X$. Since $x_0\in U$, there is $\delta>0$ with $B_d(x_0;\delta)\subseteq U$, which is continuity at $x_0$ by the previous Remark.
+		\noindent\textbf{($\Leftarrow$)} Let $x_0\in X$ and $\varepsilon>0$. The ball $B_\rho(f(x_0);\varepsilon)$ is open (Theorem~\ref{thm:openballopenset}), so by hypothesis $U = f^{-1}\bigl[B_\rho(f(x_0);\varepsilon)\bigr]$ is open in $X$. Since $x_0\in U$, there is $\delta>0$ with $B_d(x_0;\delta)\subseteq U$, which is continuity at $x_0$ \hyperref[rem:contballs]{by the previous Remark}.
 	\end{proof}
 	
 	
@@ -1506,26 +1517,36 @@
 		Any closed interval $I=[a,b]$ is compact in $\R$.
 	\end{theorem}
 	
-	% Muhammed Alaa El-Din: I made the last step of this proof complete. The original ended with "the same argument shows b \in S"; but beta_0 = b only says sup S = b, not that b itself belongs to S. I wrote out the argument. I also removed the unused remark about [a, beta[ \subseteq G_{i_0} and spelled out why [beta, beta_0 + eta/2] is covered by G_j.
 	\begin{proof}
-		Let $\{G_i:i\in I_0\}$ be an open cover for $[a,b]$. Define
+		Let $\{G_i : i\in I_0\}$ be an open cover of $[a,b]$. Define
 		\[
-		S=\bigl\{\beta\in[a,b] : [a,\beta] \text{ is covered by finitely many of the } G_i\bigr\}, \qquad \beta_0=\sup S .
+		S=\bigl\{\beta\in[a,b] : [a,\beta] \text{ is covered by finitely many of the } G_i\bigr\},
+		\qquad c=\sup S .
 		\]
-		The set $S$ is non-empty ($a\in S$, since $a$ lies in some $G_{i_0}$, which alone covers $[a,a]$) and bounded above by $b$, so $\beta_0$ exists and $\beta_0\in[a,b]$.
-		
-		\smallskip
-		\noindent \emph{Key step.} The point $\beta_0$ lies in some $G_j$, which is open, so $]\beta_0-\eta,\beta_0+\eta[\,\subseteq G_j$ for some $\eta>0$. By the definition of supremum there is $\beta\in S$ with $\beta_0-\eta<\beta\le\beta_0$. Then $[a,\beta]$ is covered by finitely many $G_i$'s, and
+	
+		\medskip
+		\noindent\textbf{Step 1: $c$ exists.} The point $a$ lies in some $G_{i_0}$, which alone covers $[a,a]=\{a\}$, so $a\in S$ and $S\neq\emptyset$. Also $S$ is bounded above by $b$. Hence $c=\sup S$ exists and $a\le c\le b$.
+	
+		\medskip
+		\noindent\textbf{Step 2: we can always go a little beyond $c$.} Since $c\in[a,b]$, the point $c$ lies in some $G_j$. As $G_j$ is open, there is $\eta>0$ such that
 		\[
-		[\beta,\ \beta_0+\eta/2] \subseteq\ ]\beta_0-\eta,\beta_0+\eta[\ \subseteq G_j ,
+		\left]c-\eta,\,c+\eta\right[\ \subseteq G_j .
 		\]
-		so adding $G_j$ gives a finite subcover of $[a,\beta_0+\eta/2]\cap[a,b]$. Hence $\min\{\beta_0+\eta/2,\,b\}\in S$.
-		
-		\smallskip
-		\noindent \emph{$\beta_0 = b$.} If $\beta_0<b$, then $\min\{\beta_0+\eta/2,\,b\}>\beta_0$ belongs to $S$, contradicting $\beta_0=\sup S$.
-		
-		\smallskip
-		\noindent \emph{$b\in S$.} Since $\beta_0 = b$, the key step gives $\min\{b+\eta/2,\,b\} = b\in S$. So $[a,b]$ is covered by finitely many $G_i$, i.e.\ the cover has a finite subcover.
+		Since $c=\sup S$, there is $\beta\in S$ with $c-\eta<\beta\le c$. Then:
+		\begin{itemize}
+			\item $[a,\beta]$ is covered by finitely many of the $G_i$;
+			\item $[\beta,\,c+\eta/2]\subseteq\left]c-\eta,\,c+\eta\right[\ \subseteq G_j$.
+		\end{itemize}
+		Adding $G_j$ to the finitely many sets covering $[a,\beta]$, we get a finite family covering $[a,\,c+\eta/2]$. Therefore
+		\[
+		\min\{c+\eta/2,\ b\}\in S .
+		\]
+	
+		\medskip
+		\noindent\textbf{Step 3: $c=b$.} Suppose $c<b$. Then $\min\{c+\eta/2,\ b\}>c$, and by Step~2 this number belongs to $S$. This contradicts $c=\sup S$. Hence $c=b$.
+	
+		\medskip
+		\noindent\textbf{Step 4: $b\in S$.} Since $c=b$, Step~2 gives $\min\{b+\eta/2,\ b\}=b\in S$. That is, $[a,b]$ is covered by finitely many of the $G_i$, so the cover has a finite subcover.
 	\end{proof}
 	
 	\begin{theorem}
@@ -1821,24 +1842,24 @@ allows us to work on $[0,1]$ without loss of generality.
 \subsection{Completion of a Metric Space}
 
 \begin{definition}{Isometry}
-	By an \textbf{isometry} between two metric spaces $(X,d)$ and $(Y,\rho)$ we mean a function $\phi:X\to Y$ that preserves the distance, that is,
+	By an \textbf{isometry} between two metric spaces $(X,d)$ and $(Y,\rho)$ we mean a function $\varphi:X\to Y$ that preserves the distance, that is,
 	\[
-	\rho\bigl(\phi(x),\phi(x')\bigr) = d(x,x') \qquad \forall x,x'\in X .
+	\rho\bigl(\varphi(x),\varphi(x')\bigr) = d(x,x') \qquad \forall x,x'\in X .
 	\]
-	(An isometry is automatically injective: $\phi(x)=\phi(x')$ gives $d(x,x')=0$.)
+	(An isometry is automatically injective: $\varphi(x)=\varphi(x')$ gives $d(x,x')=0$.)
 \end{definition}
 
 \begin{definition}{Cauchy Completion}
 	By a \textbf{Cauchy completion} of a metric space $(X,d)$ we mean a complete metric space $(X^*,d^*)$ and an isometry
 	\[
-	\phi:X\to X^*
+	\varphi:X\to X^*
 	\]
-	such that $\phi(X)$ is dense in $X^*$.
+	such that $\varphi[X]$ is dense in $X^*$.
 \end{definition}
 
 \subsection{The Cauchy Completion}
 
-Let $(X,d)$ be a metric space and let $C(X)$ be the set of all Cauchy sequences in $X$.
+Let $(X,d)$ be a metric space and let $\CX$ be the set of all Cauchy sequences in $X$.
 
 \begin{definition}{Equivalent Cauchy Sequences}
 	Let $\{x_n\}$ and $\{x_n'\}$ be two Cauchy sequences in $X$. We say that $\{x_n\}$ and $\{x_n'\}$ are \textbf{equivalent} if
@@ -1847,9 +1868,9 @@ Let $(X,d)$ be a metric space and let $C(X)$ be the set of all Cauchy sequences 
 	\]
 \end{definition}
 
-% Muhammed Alaa El-Din: I made the set correct: the relation is defined on C(X), the set of Cauchy sequences; X^* is the set of its equivalence classes and is only defined afterwards.
+% Muhammed Alaa El-Din: I made the set correct: the relation is defined on \CX, the set of Cauchy sequences; X^* is the set of its equivalence classes and is only defined afterwards.
 \begin{exercise}[Assignment]
-	Show that this is an equivalence relation on $C(X)$ (and that the limit above exists).
+	Show that this is an equivalence relation on $\CX$ (and that the limit above exists).
 \end{exercise}
 
 \noindent Let $X^*$ be the set of all equivalence classes of Cauchy sequences in $X$:
@@ -1883,13 +1904,13 @@ d^*\Bigl(\bigl[\{x_n\}\bigr],\bigl[\{y_n\}\bigr]\Bigr) = \lim_{n\to\infty} d(x_n
 
 \subsection{The Equivalence Relation on Cauchy Sequences}
 
-Let $(X,d)$ be a metric space and let $C(X)$ be the set of all Cauchy sequences in $X$. Define a relation $\sim$ on $C(X)$ by
+Let $(X,d)$ be a metric space and let $\CX$ be the set of all Cauchy sequences in $X$. Define a relation $\sim$ on $\CX$ by
 \[
 \{x_n\}\sim\{x_n'\} \iff \lim_{n\to\infty} d(x_n,x_n')=0 .
 \]
 
 \begin{proposition}
-	The relation $\sim$ is an equivalence relation on $C(X)$.
+	The relation $\sim$ is an equivalence relation on $\CX$.
 \end{proposition}
 
 \begin{proof}
@@ -1982,11 +2003,11 @@ For each $x\in X$ define
 \]
 the class of the constant sequence $x,x,x,\dots$ (a constant sequence is clearly Cauchy). Define
 \[
-\phi:X \to X^{*}, \qquad \phi(x)=\widehat{x}.
+\varphi:X \to X^{*}, \qquad \varphi(x)=\widehat{x}.
 \]
 
 \begin{proposition}
-	$\phi$ is an isometry.
+	$\varphi$ is an isometry.
 \end{proposition}
 
 \begin{proof}
@@ -1994,7 +2015,7 @@ the class of the constant sequence $x,x,x,\dots$ (a constant sequence is clearly
 	\[
 	d^{*}(\widehat x,\widehat y)=\lim_{n\to\infty}d(x,y)=d(x,y). 
 	\]
-	Hence $\phi$ preserves distances.
+	Hence $\varphi$ preserves distances.
 \end{proof}
 
 \begin{center}
@@ -2022,8 +2043,8 @@ the class of the constant sequence $x,x,x,\dots$ (a constant sequence is clearly
 		\draw[thick, theoremColor, fill=theoremColor, fill opacity=0.05] (4.5,0) ellipse (2 and 1.6);
 		\node[theoremColor, font=\bfseries] at (4.5,2.0) {$(X^{*},d^{*})$};
 		
-		\fill (5.0,0.8)  circle (1.8pt) node[above=2pt, font=\small] {$\widehat{x}=\phi(x)$};
-		\fill (5.0,-0.8) circle (1.8pt) node[below=2pt, font=\small] {$\widehat{y}=\phi(y)$};
+		\fill (5.0,0.8)  circle (1.8pt) node[above=2pt, font=\small] {$\widehat{x}=\varphi(x)$};
+		\fill (5.0,-0.8) circle (1.8pt) node[below=2pt, font=\small] {$\widehat{y}=\varphi(y)$};
 		\draw[<->, >=stealth, thick, accentColor] (5.0,0.7) -- (5.0,-0.7)
 		node[midway, left=3pt, font=\small] {$d^{*}(\widehat{x},\widehat{y})$};
 		
@@ -2036,12 +2057,12 @@ the class of the constant sequence $x,x,x,\dots$ (a constant sequence is clearly
 		\foreach \p in {(6.05,-0.15),(5.885,0.03),(5.7475,0.18),(5.6375,0.3)} {
 			\fill[accentColor] \p circle (1.7pt);
 		}
-		\node[accentColor, font=\scriptsize, anchor=north] at (6.0,-0.25) {$\phi(x_n)$};
+		\node[accentColor, font=\scriptsize, anchor=north] at (6.0,-0.25) {$\varphi(x_n)$};
 		\node[cautionColor, font=\small, anchor=west] at (5.75,0.6) {$x^{*}$};
 		
 		% ---------- The map phi ----------
-		\draw[->, >=stealth, thick, gray] (-2.9,0.8)  -- (4.8,0.8)  node[midway, above] {$\phi$};
-		\draw[->, >=stealth, thick, gray] (-2.9,-0.8) -- (4.8,-0.8) node[midway, below] {$\phi$};
+		\draw[->, >=stealth, thick, gray] (-2.9,0.8)  -- (4.8,0.8)  node[midway, above] {$\varphi$};
+		\draw[->, >=stealth, thick, gray] (-2.9,-0.8) -- (4.8,-0.8) node[midway, below] {$\varphi$};
 		
 		% legends
 		\node[cautionColor, font=\small, align=center] at (-3.5,-2.3) {hollow points:\\missing from $X$};
@@ -2049,35 +2070,43 @@ the class of the constant sequence $x,x,x,\dots$ (a constant sequence is clearly
 	\end{tikzpicture}
 \end{center}
 
-\subsection{$\phi(X)$ is Dense in $X^{*}$}
-
-\begin{proposition}
-	$\phi(X)$ is dense in $X^{*}$.
-\end{proposition}
-
-% Muhammed Alaa El-Din: I made the last step explicit: "every ball around x^* meets phi(X)" gives x^* in the closure via the closure--sequence theorem (take epsilon = 1/k).
-\begin{proof}
-	Let $x^{*}=\bigl[\{x_n\}\bigr]\in X^{*}$, where $\{x_n\}$ is Cauchy, and let $\varepsilon>0$. There is $N_\varepsilon\in\Z^+$ such that
-	\[
-	\forall\, m,n\ge N_\varepsilon \quad d(x_n,x_m)<\varepsilon/2 .
-	\]
-	In particular $d(x_m,x_{N_\varepsilon})<\varepsilon/2$ for all $m\ge N_\varepsilon$. Consider the constant sequence $x_{N_\varepsilon},x_{N_\varepsilon},\dots$, that is, the element $\widehat{x_{N_\varepsilon}}=\phi(x_{N_\varepsilon})\in\phi(X)$. Then
-	\[
-	d^{*}\bigl(x^{*},\widehat{x_{N_\varepsilon}}\bigr)=\lim_{m\to\infty}d(x_m,x_{N_\varepsilon})\le\frac{\varepsilon}{2}<\varepsilon .
-	\]
-	So for every element $x^{*}\in X^{*}$ and every $\varepsilon>0$ there is $\widehat x\in\phi(X)$ with $d^{*}(x^{*},\widehat x)<\varepsilon$. Taking $\varepsilon=\tfrac1k$ ($k=1,2,\dots$) gives a sequence in $\phi(X)$ converging to $x^{*}$, so $x^{*}\in\overline{\phi(X)}$ by Theorem~\ref{thm:closure}. Hence $\overline{\phi(X)}=X^{*}$.
-\end{proof}
-
 \subsection{$X^{*}$ is Complete}
 
-It remains to prove that $(X^{*},d^{*})$ is complete.
+It remains to prove that $(X^{*},d^{*})$ is complete. We first prove a general lemma, which reduces completeness to checking Cauchy sequences in a dense subset.
+
+\begin{lemma}
+	\label{lem:densecomplete}
+	Let $(Y,\rho)$ be a metric space and let $A\subseteq Y$ be dense in $Y$ such that every Cauchy sequence in $A$ converges in $Y$. Then $Y$ is complete.
+\end{lemma}
+
+\begin{proof}
+	Let $\{y_n\}_{n\in\Z^+}$ be a Cauchy sequence in $Y$. We replace it by a nearby sequence in $A$ and use the hypothesis on $A$.
+
+	\medskip
+	\noindent\textbf{Step 1: approximate by points of $A$.} Since $\cl{A}=Y$, every open ball in $Y$ meets $A$. So for each $n\in\Z^+$ there is $a_n\in A$ with $\rho(y_n,a_n)<\frac1n$.
+
+	\medskip
+	\noindent\textbf{Step 2: $\{a_n\}$ is Cauchy.} By the triangle inequality,
+	\[
+	\rho(a_n,a_m)\le \rho(a_n,y_n)+\rho(y_n,y_m)+\rho(y_m,a_m)<\frac1n+\rho(y_n,y_m)+\frac1m .
+	\]
+	Let $\varepsilon>0$. Choose $N_1$ with $\rho(y_n,y_m)<\varepsilon/3$ for $m,n\ge N_1$, and $N\ge N_1$ with $\frac1N<\frac\varepsilon3$. Then $\rho(a_n,a_m)<\varepsilon$ for all $m,n\ge N$.
+
+	\medskip
+	\noindent\textbf{Step 3: $\{y_n\}$ converges.} By hypothesis $a_n\to y\in Y$. Then
+	\[
+	\rho(y_n,y)\le\rho(y_n,a_n)+\rho(a_n,y)<\frac1n+\rho(a_n,y)\to0 ,
+	\]
+	so $y_n\to y$. Hence $Y$ is complete.
+\end{proof}
 
 \begin{proposition}
-	Every Cauchy sequence in the dense subset $\phi(X)$ converges in $X^{*}$.
+	\label{prop:cauchyinphiX}
+	Every Cauchy sequence in the dense subset $\varphi[X]$ converges in $X^{*}$.
 \end{proposition}
 
 \begin{proof}
-	Let $\{\widehat{z_k}\}_{k}$ be a Cauchy sequence in $\phi(X)$. Since $\phi$ is an isometry,
+	Let $\{\widehat{z_k}\}_{k}$ be a Cauchy sequence in $\varphi[X]$. Since $\varphi$ is an isometry,
 	\[
 	d(z_n,z_m)=d^{*}(\widehat{z_n},\widehat{z_m})\qquad\forall\, m,n\in\Z^+ ,
 	\]
@@ -2092,27 +2121,17 @@ It remains to prove that $(X^{*},d^{*})$ is complete.
 	Thus $\widehat{z_k}\to z^{*}$.
 \end{proof}
 
-
 \begin{theorem}
 	$(X^{*},d^{*})$ is complete.
 \end{theorem}
 
-% Muhammed Alaa El-Din: I made the step "so {\hat z_k} is Cauchy" explicit with an epsilon/3 argument; the original only displayed the inequality.
 \begin{proof}
-	Let $\{w_k\}$ be any Cauchy sequence in $X^{*}$. Since $\phi(X)$ is dense, for each $k$ there is $z_k\in X$ with $d^{*}(w_k,\widehat{z_k})<\tfrac1k$. Then
-	\[
-	d^{*}(\widehat{z_k},\widehat{z_m})\le d^{*}(\widehat{z_k},w_k)+d^{*}(w_k,w_m)+d^{*}(w_m,\widehat{z_m})<\frac1k+d^{*}(w_k,w_m)+\frac1m .
-	\]
-	Given $\varepsilon>0$, choose $N$ with $\tfrac1N<\tfrac{\varepsilon}{3}$ and $d^{*}(w_k,w_m)<\tfrac{\varepsilon}{3}$ for all $k,m\ge N$; then $d^{*}(\widehat{z_k},\widehat{z_m})<\varepsilon$ for $k,m\ge N$. So $\{\widehat{z_k}\}$ is Cauchy in $\phi(X)$. By the previous proposition $\widehat{z_k}\to z^{*}$ for some $z^{*}\in X^{*}$. Finally
-	\[
-	d^{*}(w_k,z^{*})\le d^{*}(w_k,\widehat{z_k})+d^{*}(\widehat{z_k},z^{*})<\frac1k+d^{*}(\widehat{z_k},z^{*})\xrightarrow[k\to\infty]{}0 ,
-	\]
-	so $w_k\to z^{*}$. Hence every Cauchy sequence in $X^{*}$ converges.
+	By Proposition~\ref{prop:cauchyinphiX}, every Cauchy sequence in $\varphi[X]$ converges in $X^{*}$, and $\varphi[X]$ is dense in $X^{*}$. Apply Lemma~\ref{lem:densecomplete} with $Y=X^{*}$, $\rho=d^{*}$ and $A=\varphi[X]$.
 \end{proof}
 
 % Muhammed Alaa El-Din: I made a closing summary tying the results of this lecture back to the definition of a Cauchy completion in Lecture 10.
 \begin{takeaway}
-	Putting everything together: $(X^{*},d^{*})$ is a complete metric space, $\phi:X\to X^{*}$ is an isometry, and $\phi(X)$ is dense in $X^{*}$. Hence $(X^{*},d^{*})$ together with $\phi$ is a Cauchy completion of $(X,d)$. In particular, every metric space has a completion.
+	Putting everything together: $(X^{*},d^{*})$ is a complete metric space, $\varphi:X\to X^{*}$ is an isometry, and $\varphi[X]$ is dense in $X^{*}$. Hence $(X^{*},d^{*})$ together with $\varphi$ is a Cauchy completion of $(X,d)$. In particular, every metric space has a completion.
 \end{takeaway}
 
 
@@ -2792,15 +2811,15 @@ According to the pigeonhole principle, no finite set is equipotent to a proper s
 		\medskip
 		\noindent\textbf{Step 3: $\Sigma\setminus D\approx[0,1[$.} Let $D\subseteq\Sigma$ be the set of sequences that are eventually $1$ (there is $N$ with $a_k=1$ for all $k>N$). $D$ is countable: $D=\bigcup_{N\ge0}D_N$, where $D_N$ is the set of sequences with $a_k=1$ for all $k>N$, which has $2^N$ elements. Define
 		\[
-		\Phi:\Sigma\setminus D\longrightarrow[0,1[,\qquad \Phi\bigl((a_k)\bigr)=\sum_{k=1}^{\infty}a_k2^{-k}.
+		\varphi:\Sigma\setminus D\longrightarrow[0,1[,\qquad \varphi\bigl((a_k)\bigr)=\sum_{k=1}^{\infty}a_k2^{-k}.
 		\]
 		\begin{itemize}
-			\item \emph{$\Phi$ maps into $[0,1[$:} a sequence not in $D$ has $a_j=0$ for some $j$, so $\Phi((a_k))<\sum_k 2^{-k}=1$.
-			\item \emph{$\Phi$ is one-to-one:} let $(a_k)\neq(b_k)$ and let $k$ be the first index where they differ, say $a_k=0$, $b_k=1$. Since $(a_k)\notin D$, $a_j=0$ for some $j>k$, so $\sum_{j>k}a_j2^{-j}<\sum_{j>k}2^{-j}=2^{-k}$. Hence
+			\item \emph{$\varphi$ maps into $[0,1[$:} a sequence not in $D$ has $a_j=0$ for some $j$, so $\varphi((a_k))<\sum_k 2^{-k}=1$.
+			\item \emph{$\varphi$ is one-to-one:} let $(a_k)\neq(b_k)$ and let $k$ be the first index where they differ, say $a_k=0$, $b_k=1$. Since $(a_k)\notin D$, $a_j=0$ for some $j>k$, so $\sum_{j>k}a_j2^{-j}<\sum_{j>k}2^{-j}=2^{-k}$. Hence
 			\[
-			\Phi((b_k))-\Phi((a_k))=2^{-k}+\sum_{j>k}(b_j-a_j)2^{-j}\ \ge\ 2^{-k}-\sum_{j>k}a_j2^{-j}\ >\ 0 .
+			\varphi((b_k))-\varphi((a_k))=2^{-k}+\sum_{j>k}(b_j-a_j)2^{-j}\ \ge\ 2^{-k}-\sum_{j>k}a_j2^{-j}\ >\ 0 .
 			\]
-			\item \emph{$\Phi$ is onto:} let $x\in[0,1[$ and put $a_k=\lfloor 2^kx\rfloor-2\lfloor 2^{k-1}x\rfloor$. If $m=\lfloor 2^{k-1}x\rfloor$, then $2^kx\in[2m,2m+2[$, so $a_k\in\{0,1\}$. The sum telescopes (using $\lfloor x\rfloor=0$):
+			\item \emph{$\varphi$ is onto:} let $x\in[0,1[$ and put $a_k=\lfloor 2^kx\rfloor-2\lfloor 2^{k-1}x\rfloor$. If $m=\lfloor 2^{k-1}x\rfloor$, then $2^kx\in[2m,2m+2[$, so $a_k\in\{0,1\}$. The sum telescopes (using $\lfloor x\rfloor=0$):
 			\[
 			s_n:=\sum_{k=1}^{n}a_k2^{-k}=\sum_{k=1}^{n}\Bigl(\frac{\lfloor 2^kx\rfloor}{2^k}-\frac{\lfloor 2^{k-1}x\rfloor}{2^{k-1}}\Bigr)=\frac{\lfloor 2^nx\rfloor}{2^n},
 			\]
