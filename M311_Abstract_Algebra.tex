@@ -309,7 +309,7 @@
 		First and foremost, I would like to express my sincere gratitude to \textbf{Prof. Mohamed Ramadan}. These notes are based on his lectures, and I am deeply thankful for the foundational material he provided and his dedicated work with us.
 		
 		\vspace{1.5em}
-		Special thanks to my friends \textbf{Mohamed Alaa El-Din} and \textbf{Mina Basilious} for reviewing the proofs and refining the text and their contributions.
+		Special thanks to my friends \textbf{Muhammed Alaa El-Din} and \textbf{Mina Basilious} for reviewing the proofs and refining the text and their contributions.
 	}
 	
 	
@@ -4104,15 +4104,18 @@ The two alternatives are genuinely different: $\Z_4$ has an element of order $4$
 		\[
 		D_4 = \langle a, b \mid a^4 = b^2 = e,\ aba = b \rangle .
 		\]
+		% Muhammed Alaa El-Din: I made a note on the name: the same group is called D_8 in Lectures 3, 4, 7 and 8 (subscript = order) and D_4 from Lecture 10 on (subscript = n, |D_n| = 2n).
+		This is the group called $D_8$ in Lectures 3, 4, 7 and 8, where the subscript was the order of the group; from Lecture~10 on, the subscript is $n$ and $|D_n| = 2n$.
 	\end{recall}
 	
 	% NOTE: the middle relation of Q_8 was hard to read in the handwriting; it is read as a^2 = b^2.
 	\begin{definition}{Quaternion Group $Q_8$}
 		\label{def:Q8}
 		\[
-		Q_8 = \langle a, b \mid a^4 = 1,\ a^2 = b^2,\ aba = b \rangle .
+		Q_8 = \langle a, b \mid a^4 = e,\ a^2 = b^2,\ aba = b \rangle .
 		\]
-		It is called the \textbf{quaternion group} of order $8$.
+		It is called the \textbf{quaternion group} of order $8$. The relation $aba = b$ is equivalent to $b^{-1}ab = a^{-1}$; together with $b^2 = a^2$ this is the same group $Q_8$ as in Lecture~3.
+		% Muhammed Alaa El-Din: I made "1" into "e" (the notation of these notes). I also checked the relation that was hard to read: a^2 = b^2 is the correct one for Q_8.
 	\end{definition}
 	
 	% ------------------------------------------
@@ -4141,45 +4144,57 @@ The two alternatives are genuinely different: $\Z_4$ has an element of order $4$
 		\]
 		
 		\vspace{0.5em}
+		% Muhammed Alaa El-Din: I made four gaps in Case 2 explicit: (i) why b a b^{-1} is not a (a and b generate G); (ii) why b a b^{-1} = a^3 (the only elements of order 4 in H are a and a^3); (iii) why b^2 = a^2 when |b| = 4 (b^2 lies in H and has order 2); (iv) why the relations give an isomorphism (the presented group has at most 8 elements, and a, b generate G). I also added a remark that the five groups are pairwise non-isomorphic.
 		\noindent \textbf{Case 2: $G$ is non-abelian.}
-		So we assume that $G$ is non-abelian. Then $G$ has no element of order $2^3$, and hence the elements of $G$ are of orders $1, 2, 4$.
-		
+		So we assume that $G$ is non-abelian. Then $G$ has no element of order $2^3$ (otherwise $G$ would be cyclic, hence abelian), and hence, by Lagrange, the elements of $G$ are of orders $1, 2, 4$.
+
 		\begin{remark}
 			If $x^2 = e$ for all $x \in G$, then $G$ is abelian (Exercise~\ref{ex:square-abelian}, Lecture~2).
 		\end{remark}
-		
-		As $G$ is a non-abelian group, $G$ has an element of order $4$, say $a$. Put
+
+		As $G$ is a non-abelian group, not every element satisfies $x^2 = e$, so $G$ has an element of order $4$, say $a$. Put
 		\[
 		H = \langle a \rangle = \{e, a, a^2, a^3\}.
 		\]
 		Take $b \in G$, $b \notin H$. Then
 		\[
-		G = H \cup bH .
+		G = H \cup bH = \{a^i,\ ba^i : 0 \le i \le 3\},
 		\]
-		Note that $H \trianglelefteq G$ (it has index $2$). Since $b \in G$ and $a \in H$, we have $bab^{-1} \in H$.
-		
+		so $a$ and $b$ generate $G$. Note that $H \trianglelefteq G$ (it has index $2$). Since $b \in G$ and $a \in H$, we have $bab^{-1} \in H$.
+
 		\begin{remark}
-			$bab^{-1} \neq a$, since $G$ is non-abelian, and $|bab^{-1}| = |a|$.
+			$bab^{-1} \neq a$: otherwise $b$ commutes with $a$, and since $a$ and $b$ generate $G$, $G$ would be abelian. Also $|bab^{-1}| = |a| = 4$.
 		\end{remark}
-		
-		Hence
+
+		The elements of order $4$ in $H$ are $a$ and $a^3$. Hence
 		\[
 		bab^{-1} = a^3 = a^{-1}
+		\quad \Longrightarrow \quad ba = a^{-1}b
 		\quad \Longrightarrow \quad aba = b,
 		\]
 		which is the condition in the definitions of $D_4$ and $Q_8$.
-		
+
 		\vspace{0.5em}
-		\noindent \emph{Subcase} $|b| = 2$: then $b^2 = 1 = a^4$, and so
+		\noindent \emph{From relations to an isomorphism.} In each subcase below, $a$ and $b$ satisfy all the defining relations of $D_4$ or of $Q_8$. In either presentation, the relation $ba = a^{-1}b$ lets us move every $b$ to the right, and $b^2 = e$ (respectively $b^2 = a^2$) lets us remove $b^2$; so every element of the presented group can be written as $a^ib^j$ with $0 \le i \le 3$, $0 \le j \le 1$, and that group has at most $8$ elements. Sending its generators to $a$ and $b$ gives a homomorphism onto $G$ (since $a$ and $b$ generate $G$), and as $|G| = 8$ it is an isomorphism.
+
+		\vspace{0.5em}
+		\noindent Since $b \neq e$ and $G$ has no element of order $8$, $|b| \in \{2, 4\}$.
+
+		\vspace{0.5em}
+		\noindent \emph{Subcase} $|b| = 2$: then $b^2 = e$ and $a^4 = e$, $aba = b$, and so
 		\[
 		G \cong D_4 .
 		\]
-		
-		\noindent \emph{Subcase} $|b| = 4$: then $b \notin H$, $|a^2| = 2$ and $a^2 = b^2$, so
+
+		\noindent \emph{Subcase} $|b| = 4$: since $G/H$ has order $2$, $(bH)^2 = H$, so $b^2 \in H$; and $|b^2| = 2$. The only element of order $2$ in $H$ is $a^2$, hence $b^2 = a^2$. Together with $a^4 = e$ and $aba = b$, this gives
 		\[
 		G \cong Q_8 .
 		\]
 	\end{proof}
+
+	\begin{remark}
+		The five groups in the theorem are pairwise non-isomorphic. The three abelian ones are distinguished by the largest order of an element ($8$, $4$ and $2$). In $D_4$ every element $a^ib$ satisfies $(a^ib)^2 = a^i\,(ba^i)\,b = a^ia^{-i}b^2 = e$, so $D_4$ has five elements of order $2$ ($a^2$ and the four $a^ib$). In $Q_8$ the same computation gives $(a^ib)^2 = b^2 = a^2 \neq e$, so $Q_8$ has only one element of order $2$, namely $a^2$.
+	\end{remark}
 	
 	% ------------------------------------------
 	\subsection{Groups of Order 15}
@@ -4206,13 +4221,13 @@ The two alternatives are genuinely different: $\Z_4$ has an element of order $4$
 		\noindent Since $|G| = 3 \cdot 5$, $G$ has a Sylow $3$-subgroup $P$ and a Sylow $5$-subgroup $Q$.
 		
 		\vspace{0.5em}
-		\noindent \textbf{Sylow $3$-subgroups.} $n_3 = 1 + 3k$, $k \geq 0$, and $1 + 3k \mid 3 \cdot 5$. So $k = 0$, and $n_3 = 1$. Hence $G$ has only one Sylow $3$-subgroup, so
+		\noindent \textbf{Sylow $3$-subgroups.} $n_3 = 1 + 3k$, $k \geq 0$, and $1 + 3k \mid 5$ (Theorem~\ref{thm:thirdsylow}), so $1 + 3k \in \{1, 5\}$; since $5 \not\equiv 1 \pmod 3$, $k = 0$, and $n_3 = 1$. Hence $G$ has only one Sylow $3$-subgroup, so
 		\[
 		P \trianglelefteq G .
 		\]
 		
 		\vspace{0.5em}
-		\noindent \textbf{Sylow $5$-subgroups.} $n_5 = 1 + 5k$, $k \geq 0$, and $1 + 5k \mid 3 \cdot 5$. So $k = 0$, and $n_5 = 1$. Hence $G$ has only one Sylow $5$-subgroup, so
+		\noindent \textbf{Sylow $5$-subgroups.} $n_5 = 1 + 5k$, $k \geq 0$, and $1 + 5k \mid 3$, so $1 + 5k \in \{1, 3\}$; since $3 \not\equiv 1 \pmod 5$, $k = 0$, and $n_5 = 1$. Hence $G$ has only one Sylow $5$-subgroup, so
 		\[
 		Q \trianglelefteq G, \qquad |Q| = 5 .
 		\]
@@ -4222,7 +4237,8 @@ The two alternatives are genuinely different: $\Z_4$ has an element of order $4$
 		\[
 		|PQ| = \frac{|P|\,|Q|}{|P \cap Q|} = \frac{3 \cdot 5}{1} = 15 .
 		\]
-		Then
+		% Muhammed Alaa El-Din: I made two steps explicit: why n_3 = n_5 = 1 (with the sharper n_p | m of Sylow III), and that P cap Q = {e}, which the direct product needs.
+		Hence $G = PQ$. Since $P, Q \trianglelefteq G$ and $P \cap Q = \{e\}$ (its order divides both $3$ and $5$),
 		\[
 		G = P \times Q \cong \Z_3 \times \Z_5 \cong \Z_{15}. \qedhere
 		\]
@@ -4243,10 +4259,15 @@ The two alternatives are genuinely different: $\Z_4$ has an element of order $4$
 			\item If $k = 0$, then $n_3 = 1$, so $Q \trianglelefteq G$, and $G$ is not simple.
 			\item If $k = 1$, then $n_3 = 4$, so $G$ has four Sylow $3$-subgroups.
 		\end{itemize}
-		In the second case, $G$ has $4 \times 26 = 104$ elements of orders $3,\ 3^2,\ 3^3$. Thus $G$ has only four elements of orders $1, 2, 4$. Thus $G$ has only one Sylow $2$-subgroup $P$, $|P| = 4$,
+		% Muhammed Alaa El-Din: I made the second case correct. The original counted 4 x 26 = 104 elements of 3-power order, but this count is only valid for subgroups of PRIME order, which meet trivially. Sylow 3-subgroups of order 27 can (and here must) intersect: |Q_1 Q_2| = 27 * 27 / |Q_1 cap Q_2| <= 108 forces |Q_1 cap Q_2| >= 9. I replaced the count by the core argument of Lecture 8.
+		In the second case, let $H = N_G(Q)$. By Lemma~\ref{lem:numconjugates}, $[G : H] = n_3 = 4$; in particular $H \neq G$. By Lemma~\ref{lem:core} (Lecture~8), $[G : H_G]$ divides $4! = 24$; it also divides $|G| = 108$, so
 		\[
-		\Longrightarrow P \trianglelefteq G \Longrightarrow G \text{ is not simple.}
+		[G : H_G] \ \Big|\ \gcd(24, 108) = 12 \qquad\Longrightarrow\qquad |H_G| = \frac{108}{[G : H_G]} \ \ge\ 9 > 1 .
 		\]
+		Also $H_G \le H < G$. So $H_G$ is a proper non-trivial normal subgroup of $G$, and $G$ is not simple.
+
+		\vspace{0.5em}
+		\noindent\emph{Caution.} One cannot count $4 \times 26 = 104$ elements of $3$-power order here: that count assumes that distinct Sylow $3$-subgroups meet only in $e$, which holds for subgroups of prime order but not for subgroups of order $27$. In fact two Sylow $3$-subgroups $Q_1 \neq Q_2$ satisfy $\dfrac{27\cdot 27}{|Q_1\cap Q_2|} = |Q_1Q_2| \le 108$, so $|Q_1 \cap Q_2| \ge 9$.
 	\end{example}
 	
 	\lecturetitle{17}{Characteristic Subgroups}
@@ -4256,20 +4277,34 @@ The two alternatives are genuinely different: $\Z_4$ has an element of order $4$
 	% ==========================================================
 	\subsection{Characteristic Subgroups}
 	
+	% Muhammed Alaa El-Din: I made this definition: automorphisms and inner automorphisms are used throughout this lecture (and Aut, Inn are in the preamble), but they were never defined.
+	\begin{definition}{Automorphisms}
+		An \textbf{automorphism} of a group $G$ is an isomorphism $\varphi \colon G \to G$. The set of all automorphisms of $G$ is denoted $\Aut(G)$; it is a group under composition. For $g \in G$, the map
+		\[
+		\alpha_g \colon G \to G, \qquad x \mapsto g^{-1} x g
+		\]
+		is an automorphism (it is a homomorphism, $g^{-1}xyg = (g^{-1}xg)(g^{-1}yg)$, with inverse $\alpha_{g^{-1}}$), called the \textbf{inner automorphism} induced by $g$. We write $\Inn(G) = \{\alpha_g \mid g \in G\}$.
+	\end{definition}
+
 	\begin{definition}{Characteristic Subgroup}
 		\label{def:char}
 		A subgroup $H$ of a group $G$ is called \textbf{characteristic} in $G$ if
 		\[
 		\varphi(H) \subseteq H \qquad \text{for every } \varphi \in \Aut(G).
 		\]
-		If $\varphi(H) = H$, we call it \textbf{invariant}. We denote it by
+		(Then in fact $\varphi(H) = H$ for every $\varphi$; see the remark below. Such $H$ is also called \textbf{invariant}.) We denote it by
 		\[
 		H \operatorname{char} G .
 		\]
 	\end{definition}
 	
+	% Muhammed Alaa El-Din: I made this remark: in the definition, the inclusion phi(H) \subseteq H is automatically an equality (apply it to phi^{-1}). So "characteristic" (phi(H) \subseteq H) and "invariant" (phi(H) = H) are the same notion, not two different ones.
+	\begin{remark}
+		If $\varphi(H) \subseteq H$ for every $\varphi \in \Aut(G)$, then $\varphi(H) = H$ for every $\varphi$: applying the condition to $\varphi^{-1} \in \Aut(G)$ gives $\varphi^{-1}(H) \subseteq H$, i.e.\ $H \subseteq \varphi(H)$. So $H \operatorname{char} G$ if and only if $\varphi(H) = H$ for all $\varphi \in \Aut(G)$.
+	\end{remark}
+	
 	\begin{notation}{}
-		$\varphi(H) = \{ \varphi(h) \mid \text{for all } h \in H \}$.
+		$\varphi(H) = \{ \varphi(h) \mid h \in H \}$.
 	\end{notation}
 	
 	% NOTE: the item labels (a)--(f) were partly unreadable in the handwriting (two items looked like "(d)");
@@ -4286,6 +4321,17 @@ The two alternatives are genuinely different: $\Z_4$ has an element of order $4$
 			\item If $K \operatorname{char} H$ and $H \operatorname{char} G$, then $K \operatorname{char} G$.
 		\end{enumerate}
 	\end{proposition}
+	
+	% Muhammed Alaa El-Din: I made (b), (c), (d) and (f) an exercise with one-line hints (only (a) and (e) are proved in the notes). (c) needs the fact that a subgroup of a cyclic group is generated by a power of the generator, and (f) needs the Remark that phi(H) = H, so that phi restricts to an automorphism of H.
+	\begin{exercise}[Assignment]
+		Prove (b), (c), (d) and (f). \emph{Hints:}
+		\begin{itemize}
+			\item[(b)] For $\varphi \in \Aut(G)$, $z \in Z(G)$ and $g \in G$, write $g = \varphi(x)$; then $\varphi(z)g = \varphi(zx) = \varphi(xz) = g\varphi(z)$.
+			\item[(c)] If $G = \langle a \rangle$ and $H = \langle a^k \rangle$, then $\varphi(a) = a^r$ for some $r$, so $\varphi(a^k) = (a^k)^r \in H$.
+			\item[(d)] $\varphi([x,y]) = [\varphi(x), \varphi(y)]$, so $\varphi$ maps the generators of $G'$ into $G'$.
+			\item[(f)] Since $\varphi(H) = H$ (Remark after the definition), $\varphi|_H \in \Aut(H)$; hence $\varphi(K) = \varphi|_H(K) \subseteq K$.
+		\end{itemize}
+	\end{exercise}
 	
 	% NOTE: the notes mention an assignment next to these items (the handwriting there is unclear);
 	% only the proofs of (a) and (e) are given in the notes, so only those are written below.
@@ -4306,19 +4352,23 @@ The two alternatives are genuinely different: $\Z_4$ has an element of order $4$
 	\end{remark}
 	
 	\begin{proof}[Proof of (e)]
-		As $H \trianglelefteq G$, we have $g^{-1} H g = H$ for $g \in G$. So for any inner automorphism $\tau_g \colon G \to G$ can be restricted to $H$ to determine an automorphism $\sigma_g$ of $H$ as follows:
+		As $H \trianglelefteq G$, we have $g^{-1} H g = H$ for $g \in G$. So any inner automorphism $\tau_g \colon G \to G$ can be restricted to $H$ to determine an automorphism $\sigma_g$ of $H$ as follows:
 		\[
 		\tau_g|_H = \sigma_g \colon H \to H, \qquad h \mapsto g^{-1} h g .
 		\]
+		% Muhammed Alaa El-Din: I made explicit why sigma_g is an automorphism of H, and that it need not be INNER for H: that is why K normal in H is not enough and K char H is needed. I also corrected the quantifier in the next display (it is over k in K, not over sigma_g).
+		($\sigma_g$ is a homomorphism, and bijective with inverse $\sigma_{g^{-1}}$, so $\sigma_g \in \Aut(H)$; note that it need not be an \emph{inner} automorphism of $H$.)
 		Since $K \operatorname{char} H$, we get $\sigma_g(K) \subseteq K$, i.e.
 		\[
-		g^{-1} k g \in K \qquad \text{for all } \sigma_g \in \Aut(H),\ g \in G .
+		g^{-1} k g \in K \qquad \text{for all } k \in K,\ g \in G .
 		\]
 		This means that $K \trianglelefteq G$.
 	\end{proof}
 	
 	\begin{caution}
 		$K \trianglelefteq H \trianglelefteq G \;\not\Longrightarrow\; K \trianglelefteq G$.
+		% Muhammed Alaa El-Din: I made a counterexample for the caution (it was stated without one).
+		For example, in $G = A_4$ take $H = V_4 = \{(1), (12)(34), (13)(24), (14)(23)\}$ and $K = \langle (12)(34) \rangle$. Then $K \trianglelefteq H$ (as $H$ is abelian) and $H \trianglelefteq A_4$ (Lecture~13), but $K$ is not normal in $A_4$ (Lecture~8). By (e) this cannot happen when $K \operatorname{char} H$; indeed $K$ is not characteristic in $V_4$, since an automorphism of $V_4$ can permute its three elements of order $2$.
 	\end{caution}
 	
 	\begin{remark}
@@ -4332,11 +4382,15 @@ The two alternatives are genuinely different: $\Z_4$ has an element of order $4$
 		An example of $H \trianglelefteq G$ which is not characteristic. Let $G = (\Q, +)$ and $H = (\Z, +)$. Then $H \trianglelefteq G$ (as $G$ is abelian), but $H$ is not characteristic in $G$.
 		
 		\vspace{0.5em}
-		\noindent Consider an automorphism
+		% Muhammed Alaa El-Din: I made the automorphism fit the definition: alpha(x) = 2x gives alpha(Z) = 2Z, which IS contained in Z, so it does not violate phi(H) \subseteq H. Its inverse beta(x) = x/2 does. (alpha still works through the Remark after the definition, since there phi(H) = H is shown to be equivalent.) I also checked that beta is an automorphism.
+		\noindent Consider
 		\[
-		\alpha \colon \Q \to \Q, \qquad x \mapsto 2x .
+		\beta \colon \Q \to \Q, \qquad x \mapsto \frac{x}{2} .
 		\]
-		It is not inner (as $G$ is abelian, the only inner automorphism is the identity), and $\alpha(H) \neq H$.
+		It is a homomorphism ($\beta(x + y) = \beta(x) + \beta(y)$) and bijective (with inverse $x \mapsto 2x$), so $\beta \in \Aut(\Q)$. It is not inner (as $G$ is abelian, the only inner automorphism is the identity). But $\beta(1) = \tfrac12 \notin \Z$, so $\beta(H) \not\subseteq H$, and $H$ is not characteristic in $G$.
+
+		\vspace{0.5em}
+		\noindent (For the automorphism $\alpha \colon x \mapsto 2x$ we have $\alpha(H) = 2\Z \subseteq H$, so $\alpha$ alone does not violate the definition; but $\alpha(H) \neq H$, which by the Remark after the definition also shows that $H$ is not characteristic.)
 	\end{example}
 	
 \end{document}
