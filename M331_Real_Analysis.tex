@@ -3217,5 +3217,46 @@ According to the pigeonhole principle, no finite set is equipotent to a proper s
 	\left|\frac{\partial f}{\partial y}\right|\le M .
 	\]
 \end{remark}	
+
+
+% ==========================================================
+%                       LECTURE 17
+% ==========================================================
+\lecturetitle{17}{Compactness in Metric Spaces}
+\rhead{Lecture 17: Compactness in Metric Spaces}
+
+% ------------------------------------------
+
+\subsection{Bolzano--Weierstrass Property}
+
+\begin{definition}{Bolzano--Weierstrass Property}
+	A metric space $(M,d)$ is said to have the \textbf{Bolzano--Weierstrass property} if each infinite subset $A$ of $M$ has at least one accumulation point.
+\end{definition}
+
+% ------------------------------------------
+
+\subsection{Sequential Compactness}
+
+\begin{definition}{Sequential Compactness}
+	A metric space is called \textbf{sequentially compact} if each sequence $\{x_n\} \subset M$ has a convergent subsequence.
+\end{definition}
+
+% ------------------------------------------
+
+\subsection{Characterizations of Compactness}
+
+\begin{theorem}[Characterizations of Compactness]\label{thm:compact-char}
+	A metric space $(M,d)$ is compact if and only if any of the following holds:
+	\begin{enumerate}
+		\item $M$ is sequentially compact.
+		\item $M$ has the Bolzano--Weierstrass property.
+		\item $M$ is complete and totally bounded.
+		\item Every collection of closed subset of $M$ with the finite intersection property has nonempty intersection.
+	\end{enumerate}
+\end{theorem}
+
+\begin{exercise}
+	Prove one of the equivalent properties in Theorem~\ref{thm:compact-char}
+\end{exercise}
 	
 \end{document}
