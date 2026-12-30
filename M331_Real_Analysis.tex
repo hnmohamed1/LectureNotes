@@ -3019,31 +3019,32 @@ According to the pigeonhole principle, no finite set is equipotent to a proper s
 		I_x=\bigcup_{\substack{x\in I\subseteq G\\ I\ \text{open interval}}} I .
 		\]
 		% Muhammed Alaa El-Din: I made the two claims about I_x justified: why the union is an interval (intervals with a common point) and why it contains x (x is an interior point). The rest of the proof (steps 2-6 below) was missing; I wrote it, see the comment there.
-		Note that $I_x$ contains $x$: since $x$ is an interior point of $G$, there is $r>0$ with $\oi{x-r}{x+r}\subseteq G$, and this interval is one of those in the union. $I_x$ is open, being a union of open sets. It is an interval: if $y<z<w$ with $y,w\in I_x$, then $y\in I$ and $w\in J$ for open intervals $I,J\subseteq G$ that contain $x$; the union of two intervals with a common point is an interval, so $z\in I\cup J\subseteq I_x$. Hence $I_x$ is an open interval, and it is maximal in $G$. If $J$ is an open interval, $x\in J\subseteq G$, then $J$ is one of the elements in the union, so $J\subseteq I_x$.
+		% Muhammed Alaa El-Din: I made the step labels come back: the proof refers to "Step 1" and "Step 3", but the headings had lost their numbers, so those references pointed nowhere.
+		\noindent\textbf{Step 1: $I_x$ is the largest open interval in $G$ containing $x$.} Note that $I_x$ contains $x$: since $x$ is an interior point of $G$, there is $r>0$ with $\oi{x-r}{x+r}\subseteq G$, and this interval is one of those in the union. $I_x$ is open, being a union of open sets. It is an interval: if $y<z<w$ with $y,w\in I_x$, then $y\in I$ and $w\in J$ for open intervals $I,J\subseteq G$ that contain $x$; the union of two intervals with a common point is an interval, so $z\in I\cup J\subseteq I_x$. Hence $I_x$ is an open interval, and it is maximal in $G$. If $J$ is an open interval, $x\in J\subseteq G$, then $J$ is one of the elements in the union, so $J\subseteq I_x$.
 
 		% Muhammed Alaa El-Din: I made the rest of this proof (it was left unfinished in the lecture): G is the union of the I_x, two of them are equal or disjoint, the I_x are exactly the components, there are countably many of them (one rational in each), and the decomposition is unique.
-		\noindent\textbf{$G$ is the union of the $I_x$.} For every $x\in G$ we have $x\in I_x\subseteq G$, hence
+		\noindent\textbf{Step 2: $G$ is the union of the $I_x$.} For every $x\in G$ we have $x\in I_x\subseteq G$, hence
 		\[
 		G=\bigcup_{x\in G}I_x .
 		\]
 
 		\medskip
-		\noindent\textbf{two of the $I_x$ are equal or disjoint.} Let $x,y\in G$ and suppose $z\in I_x\cap I_y$. Then $I_x\cup I_y$ is an open interval (two open intervals with the common point $z$), it contains $x$ and it is contained in $G$. By maximality of $I_x$, $I_x\cup I_y\subseteq I_x$, so $I_y\subseteq I_x$. In the same way $I_x\subseteq I_y$. Hence $I_x=I_y$.
+		\noindent\textbf{Step 3: two of the $I_x$ are equal or disjoint.} Let $x,y\in G$ and suppose $z\in I_x\cap I_y$. Then $I_x\cup I_y$ is an open interval (two open intervals with the common point $z$), it contains $x$ and it is contained in $G$. By maximality of $I_x$, $I_x\cup I_y\subseteq I_x$, so $I_y\subseteq I_x$. In the same way $I_x\subseteq I_y$. Hence $I_x=I_y$.
 
 		\medskip
-		\noindent\textbf{the $I_x$ are exactly the components of $G$.} Each $I_x$ is a component: if $J$ is an open interval with $I_x\subseteq J\subseteq G$, then $x\in J$, so $J\subseteq I_x$ by Step~1. Conversely, let $I$ be a component of $G$ and $x\in I$. Then $I\subseteq I_x$ by the definition of $I_x$, and $I_x$ is an open interval in $G$, so $I=I_x$ by maximality of $I$.
+		\noindent\textbf{Step 4: the $I_x$ are exactly the components of $G$.} Each $I_x$ is a component: if $J$ is an open interval with $I_x\subseteq J\subseteq G$, then $x\in J$, so $J\subseteq I_x$ by Step~1. Conversely, let $I$ be a component of $G$ and $x\in I$. Then $I\subseteq I_x$ by the definition of $I_x$, and $I_x$ is an open interval in $G$, so $I=I_x$ by maximality of $I$.
 
 		\medskip
-		\noindent So, by the aformentioned points, $G$ is the union of its components, and distinct components are disjoint.
+		\noindent So, by Steps 2--4, $G$ is the union of its components, and distinct components are disjoint.
 
 		\medskip
-		\noindent\textbf{there are countably many components.} List the rationals as $\Q=\{r_1,r_2,r_3,\dots\}$ (Lecture~12). Every component $I$ is a non-empty open interval, so it contains a rational number, since $\Q$ is dense in $\R$ (Lecture~9). Let $n(I)$ be the smallest index $n$ with $r_n\in I$. If $I\neq I'$ are components, they are disjoint (Step~3), so $r_{n(I)}\notin I'$ and $n(I)\neq n(I')$. Thus $I\mapsto n(I)$ is a one-to-one map from the set of components into $\Z^+$, and the set of components is countable (finite or denumerable). Numbering the components $I_1,I_2,\dots$ gives
+		\noindent\textbf{Step 5: there are countably many components.} List the rationals as $\Q=\{r_1,r_2,r_3,\dots\}$ (Lecture~12). Every component $I$ is a non-empty open interval, so it contains a rational number, since $\Q$ is dense in $\R$ (Lecture~9). Let $n(I)$ be the smallest index $n$ with $r_n\in I$. If $I\neq I'$ are components, they are disjoint (Step~3), so $r_{n(I)}\notin I'$ and $n(I)\neq n(I')$. Thus $I\mapsto n(I)$ is a one-to-one map from the set of components into $\Z^+$, and the set of components is countable (finite or denumerable). Numbering the components $I_1,I_2,\dots$ gives
 		\[
 		G=\bigcup_{n}I_n .
 		\]
 
 		\medskip
-		\noindent\textbf{uniqueness.} Suppose $G=\bigcup_{m}J_m$, where the $J_m$ are non-empty, pairwise disjoint open intervals. We show that each $J_m$ is a component of $G$; then, since every point $x\in G$ lies in some $J_m$ and $J_m=I_x$, the family $\{J_m\}$ is exactly the family of components.
+		\noindent\textbf{Step 6: uniqueness.} Suppose $G=\bigcup_{m}J_m$, where the $J_m$ are non-empty, pairwise disjoint open intervals. We show that each $J_m$ is a component of $G$; then, since every point $x\in G$ lies in some $J_m$ and $J_m=I_x$, the family $\{J_m\}$ is exactly the family of components.
 
 		\noindent Fix $m$, take $x\in J_m$ and write $J_m=\oi{\alpha}{\beta}$ with $-\infty\le\alpha<\beta\le\infty$. Since $J_m$ is an open interval in $G$ containing $x$, $J_m\subseteq I_x$. Suppose $J_m\neq I_x$, and take $w\in I_x\setminus J_m$; say $w\ge\beta$ (the case $w\le\alpha$ is symmetric). Then $\beta$ is finite and $x<\beta\le w$ with $x,w\in I_x$, so $\beta\in I_x\subseteq G$. As $\beta\notin J_m$, we have $\beta\in J_k$ for some $k\neq m$. Since $J_k$ is open, $\oi{\beta-\delta}{\beta+\delta}\subseteq J_k$ for some $\delta>0$; but this interval also contains points of $J_m=\oi{\alpha}{\beta}$ (those just below $\beta$), contradicting $J_k\cap J_m=\emptyset$. Hence $J_m=I_x$ is a component of $G$.
 
@@ -3188,35 +3189,57 @@ According to the pigeonhole principle, no finite set is equipotent to a proper s
 	This can be made $<\varepsilon$ for large values of $n$ (since $\alpha^n\to0$). Therefore $\{x_n\}$ is a Cauchy sequence.
 	
 	\medskip
-	\noindent By completeness, $\{x_n\}$ has a limit $x^*\in M$. Then $x_n\to x^*$ and $x_{n+1}\to x^*$. Since $f$ is continuous (a contraction is Lipschitz, hence uniformly continuous; see Lecture~6),
-	\begin{align*}
-		d\bigl(f(x^*),x^*\bigr)&=d\bigl(f(\lim x_n),\lim x_{n+1}\bigr)\\
-		&=\lim d\bigl(f(x_n),x_{n+1}\bigr)\\
-		&=\lim d(x_{n+1},x_{n+1})=0 .
-	\end{align*}
+	\noindent By completeness, $\{x_n\}$ has a limit $x^*\in M$. Then $x_n\to x^*$ and $x_{n+1}\to x^*$. % Muhammed Alaa El-Din: I made the last step self-contained. The original wrote d(f(lim x_n), lim x_{n+1}) = lim d(f(x_n), x_{n+1}), which also uses that the metric d itself is continuous (never proved in the notes). The estimate below uses only the triangle inequality and the contraction property.
+		Then, by the triangle inequality and the contraction property,
+		\[
+		d\bigl(f(x^*),x^*\bigr)\le d\bigl(f(x^*),f(x_n)\bigr)+d\bigl(f(x_n),x^*\bigr)\le\alpha\,d(x^*,x_n)+d(x_{n+1},x^*)\xrightarrow[n\to\infty]{}0 .
+		\]
+		Since the left-hand side does not depend on $n$, $d\bigl(f(x^*),x^*\bigr)=0$.
 	Hence $f(x^*)=x^*$, so $x^*$ is a fixed point of $f$.
 \end{proof}
+	
+	% Muhammed Alaa El-Din: I made this caution: both hypotheses of the theorem are needed, and the second example shows that "d(f(x), f(x')) < d(x, x')" (without a fixed alpha < 1) is not enough.
+	\begin{caution}
+		Both hypotheses are needed.
+		\begin{itemize}
+			\item \emph{Completeness.} $f(x)=\tfrac x2$ is a contraction ($\alpha=\tfrac12$) of $M=\left]0,1\right]$ into itself, but it has no fixed point: the only solution of $\tfrac x2=x$ is $0\notin M$. Here $M$ is not complete.
+			\item \emph{A fixed $\alpha<1$.} On the complete space $M=[1,\infty[$, the map $f(x)=x+\tfrac1x$ satisfies $|f(x)-f(x')|=|x-x'|\,\bigl|1-\tfrac{1}{xx'}\bigr|<|x-x'|$ for $x\neq x'$, but it has no fixed point, since $\tfrac1x>0$. No single $\alpha<1$ works, because $1-\tfrac{1}{xx'}\to1$ as $x,x'\to\infty$.
+		\end{itemize}
+	\end{caution}
 
 \subsection{Application to Differential Equations}
 
-\begin{remark}
-	Consider the initial value problem
-	\[
-	y'=f(x,y),\qquad y(x_0)=c .
-	\]
-	Integrating, we get
-	\[
-	y'=f(x,y)\ \Longrightarrow\ y(x)-y(x_0)=\int_{x_0}^{x}f\bigl(t,y(t)\bigr)\,dt ,
-	\]
-	that is,
-	\[
-	y(x)=\int_{x_0}^{x}f\bigl(t,y(t)\bigr)\,dt+c .
-	\]
-	This problem has a unique solution by putting some condition on $f$, namely
-	\[
-	\left|\frac{\partial f}{\partial y}\right|\le M .
-	\]
-\end{remark}	
+% Muhammed Alaa El-Din: I made the condition and the conclusion precise. The original said only that the problem "has a unique solution" when |df/dy| <= M. In fact one also needs f continuous, and the contraction argument gives a solution on a SMALL interval around x_0 (of length less than 1/M). I sketched how Banach's theorem is applied, since that is the point of this section. The completeness of C[a,b] with d_infty is quoted (it is not proved in these notes).
+	\begin{remark}
+		Consider the initial value problem
+		\[
+		y'=f(x,y),\qquad y(x_0)=c .
+		\]
+		Integrating, we get
+		\[
+		y'=f(x,y)\ \Longrightarrow\ y(x)-y(x_0)=\int_{x_0}^{x}f\bigl(t,y(t)\bigr)\,dt ,
+		\]
+		that is,
+		\[
+		y(x)=\int_{x_0}^{x}f\bigl(t,y(t)\bigr)\,dt+c .
+		\]
+		Conversely, by the Fundamental Theorem of Calculus, a continuous $y$ satisfying this integral equation solves the initial value problem.
+
+		\medskip
+		\noindent\emph{How Banach's theorem is used.} Suppose $f$ is continuous on the strip $[x_0-h,x_0+h]\times\R$ and
+		\[
+		\left|\frac{\partial f}{\partial y}\right|\le M .
+		\]
+		By the Mean Value Theorem (in $y$), $|f(t,u)-f(t,v)|\le M|u-v|$. On the space $C[x_0-h,x_0+h]$ with the distance $d_\infty$ (which is complete; we quote this fact) define
+		\[
+		(Ty)(x)=c+\int_{x_0}^{x}f\bigl(t,y(t)\bigr)\,dt .
+		\]
+		Then for all $y,z$,
+		\[
+		|(Ty)(x)-(Tz)(x)|\le\Bigl|\int_{x_0}^{x}M\,|y(t)-z(t)|\,dt\Bigr|\le hM\,d_\infty(y,z),
+		\]
+		so $d_\infty(Ty,Tz)\le hM\,d_\infty(y,z)$. If $h<\tfrac1M$, then $T$ is a contraction, and by Banach's Fixed Point Theorem it has a unique fixed point $y$: this is the unique solution of the initial value problem on $[x_0-h,x_0+h]$.
+	\end{remark}	
 
 
 % ==========================================================
@@ -3238,25 +3261,40 @@ According to the pigeonhole principle, no finite set is equipotent to a proper s
 \subsection{Sequential Compactness}
 
 \begin{definition}{Sequential Compactness}
-	A metric space is called \textbf{sequentially compact} if each sequence $\{x_n\} \subset M$ has a convergent subsequence.
+	A metric space $(M,d)$ is called \textbf{sequentially compact} if each sequence $\{x_n\} \subseteq M$ has a subsequence that converges to a point of $M$.
 \end{definition}
 
 % ------------------------------------------
 
 \subsection{Characterizations of Compactness}
 
+% Muhammed Alaa El-Din: I made the statement unambiguous ("if and only if any of the following holds" can be read as "at least one"; the meaning is that all the conditions are equivalent), noted that (4) was already proved in Lecture 9, and added how the theorem applies to subsets.
 \begin{theorem}[Characterizations of Compactness]\label{thm:compact-char}
-	A metric space $(M,d)$ is compact if and only if any of the following holds:
+	For a metric space $(M,d)$ the following are equivalent:
 	\begin{enumerate}
+		\setcounter{enumi}{-1}
+		\item $M$ is compact.
 		\item $M$ is sequentially compact.
 		\item $M$ has the Bolzano--Weierstrass property.
 		\item $M$ is complete and totally bounded.
-		\item Every collection of closed subset of $M$ with the finite intersection property has nonempty intersection.
+		\item Every collection of closed subsets of $M$ with the finite intersection property has non-empty intersection.
 	\end{enumerate}
+	(The equivalence of (0) and (4) is Theorem~\ref{thm:fip} of Lecture~9.) For a subset $K\subseteq M$, apply the theorem to the metric space $(K,d)$.
 \end{theorem}
 
+% Muhammed Alaa El-Din: I made this caution: in R compact means closed and bounded (Lecture 7), but in a general metric space "bounded" must be replaced by "totally bounded" (and "closed" by "complete"), as condition (3) says.
+\begin{caution}
+	In $\R$, a set is compact if and only if it is closed and bounded (Lecture~7), but this fails in general metric spaces. For example, the closed ball $\{a\in\ell_\infty : d_\infty(a,0)\le1\}$ is closed and bounded in $\ell_\infty$, but the sequence $e_1,e_2,e_3,\dots$ in it (Lecture~14) has $d_\infty(e_n,e_m)=1$ for $n\neq m$, so no subsequence is Cauchy and none converges: the ball is not sequentially compact. Equivalently, it is not totally bounded.
+\end{caution}
+
 \begin{exercise}
-	Prove one of the equivalent properties in Theorem~\ref{thm:compact-char}
+	Prove some of the implications in Theorem~\ref{thm:compact-char}. \emph{Hints:}
+	% Muhammed Alaa El-Din: I made the exercise precise and added hints for three of the implications.
+	\begin{itemize}[leftmargin=5em]
+		\item[(0)$\Rightarrow$(2)] If an infinite set $A$ had no accumulation point, each $x\in M$ would have a ball containing no point of $A$ other than (possibly) $x$. Finitely many of these balls cover $M$, so $A$ would be finite.
+		\item[(1)$\Rightarrow$(3)] A Cauchy sequence with a convergent subsequence converges (Theorem~\ref{thm:cauchy_converges}). If $M$ were not totally bounded, for some $\varepsilon>0$ one could choose $x_1,x_2,\dots$ with $d(x_n,x_m)\ge\varepsilon$ for $n\neq m$; such a sequence has no convergent subsequence.
+		\item[(2)$\Rightarrow$(1)] If the set of values of $\{x_n\}$ is finite, some value is repeated infinitely often, giving a constant subsequence. Otherwise it has an accumulation point $x$, and one can choose $n_1<n_2<\cdots$ with $d(x_{n_k},x)<\tfrac1k$.
+	\end{itemize}
 \end{exercise}
 	
 \end{document}
